@@ -14,6 +14,8 @@
   function alMods(P, c) { const A = P.alloc, a = c.alloc, pl = P.plans[c.plan] || { move: {}, regions: [] }, C = (c.camp && c.camp.side === 'P' && c.camp) || { at: 0, fort: 0, late: 0, atk: 0 }; return { at: A.at.v * a.at + C.at, fort: A.fort.v * a.fort + C.fort, late: Math.max(.1, Math.max(.15, 1 - A.radio.v * a.radio) - C.late), air: Math.round(1 + A.air.one * a.air * 1.6), atk: 1 + A.dcr.atk * a.dcr + C.atk, speed: A.dcr.speed * a.dcr, plan: pl, relief: 1, range: 0 }; }
   function make(Z, prep, K, MAP) {
     const AL = prep && prep.side === 'P', CP = (prep && prep.camp) || null, CL = (CP && CP.lead) || {}, Q = K.x, GP = AL ? prep.german : prep.data, N = AL ? alMods(prep.data, prep) : { at: 0, fort: 0, late: 1, air: 3, atk: 1, speed: 0, plan: prep.data.ally || { n: '', v: 0, regions: [], move: {} } }, AX = Object.keys(GP.axes);
+    // 難易度: 1が標準。能力は変えず、相手の動きと、開戦時の状態だけを変える
+    const LM = { thr: 0, prob: 1, k: 2, late: 0, ...({ G: { 0: { thr: .25, prob: .55, k: 1, late: 2, org: 75 }, 2: { thr: -.12, prob: 1.4, k: 4, late: -1, link: 1, siege: 1 }  }, P: { 0: { min: 1.35, noise: 1.8, late: -1 }, 2: { min: .98, noise: .15, org: 70 } } }[AL ? 'P' : 'G'][prep.lv ?? 1] || {}) };
     const axis = AL ? (prep.axis && GP.axes[prep.axis] ? prep.axis : ['sickle', 'sickle', 'sickle', 'sickle', 'sickle', 'belgium'][Math.floor((Z.seed || 1) / 7) % 6]) : prep.axis, X = GP.axes[axis];
     const F = { ap: N.air, strikes: [], struck: {}, dyn: false, acc: 0, mood: ['counter', 'steady', 'back'][Math.floor((Z.seed || 1) / 13) % 3], done: {}, sedan: null, coast: null, paris: null, pocket: null, bonus: [], left: {} }, ready = AL ? prep.bot || {} : { min: 1.05, noise: .5 };
     let S, at, R, say, rnd;
@@ -25,7 +27,7 @@
       bind() { ({ S, at, R, say, rnd } = Z); S.fr = F; S.air = Z.M.air1; },
       unit(q) { // 初期の強さと置き場所
         if (q.side === 'G') { const M = Z.M, o = q.type === 'arm' ? { atk: q.atk * M.armAtk, org: M.armOrg - ((CP && CP.tired) || 0), mo: M.armOrg } : q.type === 'art' ? { atk: q.atk * M.artAtk } : q.kind === 'mot' ? { atk: q.atk * M.motAtk, def: q.def * M.motDef } : {}; if (M.move[q.id]) o.at = M.move[q.id]; o.auto = AL || q.type !== 'arm'; return o; }
-        const o = { auto: !AL || q.type !== 'arm' }, m = N.plan.move[q.id] || (AL ? null : X.foe[q.id]); if (m && !q.fort) o.at = m; if (q.hv === 'b1') { o.atk = q.atk * N.atk; o.speed = q.speed + N.speed; } return o;
+        const o = { auto: !AL || q.type !== 'arm' }, m = N.plan.move[q.id] || (AL ? null : X.foe[q.id]); if (m && !q.fort) o.at = m; if (!m && !AL && !q.fort && (LM.move || {})[q.id]) o.at = LM.move[q.id]; if (LM.org && !q.fort) o.org = LM.org; if (q.hv === 'b1') { o.atk = q.atk * N.atk; o.speed = q.speed + N.speed; } return o;
       },
       src: ctl => ['R20', 'R24'].filter(r => ctl[r] === 'P'),
       supply(u) {
@@ -65,8 +67,8 @@
       },
       latePct: () => Math.min(.95, N.late * (S.day < Q.weygand ? 1.25 : .85)),
       late() { // 命令の遅れ: 毎ターン1個師団。ガムラン在任中は、2個目が遅れることもある
-        S.u.forEach(u => (u.late = false)); if (AL) { const p = this.latePct(), k = F.mess === S.day ? 3 : rnd() < p ? 1 : 0, L = A(u => !u.port || u.at !== 'R13'); for (let i = 0; i < k && L.length; i++) L.splice(Math.floor(rnd() * L.length), 1)[0].late = true; return; }
-        const n = 1 * (rnd() < N.late || !AL ? 1 : 0) + (S.day < Q.weygand && rnd() < .5 * N.late ? 1 : 0), L = A(u => AL || u.path.length); for (let i = 0; i < n && L.length; i++) L.splice(Math.floor(rnd() * L.length), 1)[0].late = true;
+        S.u.forEach(u => (u.late = false)); if (AL) { const p = this.latePct(), k = LM.late < 0 && S.day < 5 ? 0 : F.mess === S.day ? 3 : rnd() < p ? 1 : 0, L = A(u => !u.port || u.at !== 'R13'); for (let i = 0; i < k && L.length; i++) L.splice(Math.floor(rnd() * L.length), 1)[0].late = true; return; }
+        const n = LM.late + 1 * (rnd() < N.late || !AL ? 1 : 0) + (S.day < Q.weygand && rnd() < .5 * N.late ? 1 : 0), L = A(u => AL || u.path.length); for (let i = 0; i < n && L.length; i++) L.splice(Math.floor(rnd() * L.length), 1)[0].late = true;
       },
       dawn() { // その日の出来事
         F.mid = 1; const d = S.day; if (d === Q.rot) { S.air = Z.M.air2; say('フランス本土への攻勢が始まる（6月5日）', { k: 'news' }); }
@@ -100,12 +102,12 @@
         if (axis !== 'sickle' || F.sedan != null || F.way || S.day < 1 || S.day > 5) return; const L = Z.joiners('R11', 'G').concat(G(u => R[u.at].adj.includes('R11') && !u.path.length)), f = L.length && at('R11', 'P').length ? Z.forecast([...new Set(L)], 'R11').ratio : 9, thin = !A(u => ['R05', 'R06', 'R04'].includes(u.at) && !u.out).length;
         if (f < 1.25 && rnd() < .75) F.way = rnd() < .55 ? 'dinant' : 'north'; else if (thin && rnd() < .45) F.way = 'north'; else return; G(u => u.type === 'arm' && u.path[0] === 'R11').forEach(u => { u.path = []; u.prog = 0; }); say(F.way === 'dinant' ? 'ドイツ軍が渡河点をディナン方面へずらした' : 'ドイツ軍が北の側面へ重点を移した', { k: 'news' });
       },
-      plan() { if (AL) { this.react(); this.attack(() => true, { min: 1.05, noise: .35, goal: 1 }); if (S.day >= 1) this.aiAir('G'); } else { this.aiP(); this.late(); this.aiAir('P'); } },
+      plan() { if (AL) { this.react(); this.attack(() => true, { min: LM.min ?? 1.05, noise: LM.noise ?? .35, goal: 1 }); if (S.day >= 1) this.aiAir('G'); } else { this.aiP(); if (LM.link) this.linkUp(); this.late(); this.aiAir('P'); } },
       init() { if (AL) { F.eben = true; F.done.eben0 = 1; this.late(); this.ask(); return; } this.plan(); this.ask(); },
       // ---- 出来事と選択 ----
       ask() {
         if (AL) return this.askA();
-        const d = S.day, near = G(u => u.type === 'arm' && R[u.at].adj.includes('R13')).length, q = !F.done.eben0 && d === 0 ? 'eben' : !F.done.halt && d >= Q.halt && d < 13 && near && own('R13') && A(u => u.cut).length ? 'halt' : !F.done.belA && d === Q.belg - 1 ? 'belg' : !F.done.ita && d === Q.italy - 1 ? 'italy' : !F.done.open && d >= Q.open && own('R20') && R.R20.adj.filter(a => S.ctl[a] === 'G').length >= (AL ? 1 : 2) && (AL || rnd() < .75) ? 'open' : null;
+        const d = S.day, near = G(u => u.type === 'arm' && R[u.at].adj.includes('R13')).length, q = !F.done.eben0 && d === 0 ? 'eben' : !F.done.halt && d >= Q.halt && d < 13 && near && own('R13') && A(u => u.cut).length ? 'halt' : !F.done.belA && d === Q.belg - 1 ? 'belg' : !F.done.ita && d === Q.italy - 1 ? 'italy' : !F.done.open && d >= Q.open && own('R20') && R.R20.adj.filter(a => S.ctl[a] === 'G').length >= (AL ? 1 : 2) && !LM.siege && (AL || rnd() < .75) ? 'open' : null;
         if (!q) return; F.done[{ eben: 'eben0', belg: 'belA', italy: 'ita' }[q] || q] = 1; S.ask = q;
       },
       askA() { // 連合軍の決断。1ターンに1つまで
@@ -158,12 +160,17 @@
         const n = side === 'G' ? S.air : F.ap; if (!n || rnd() > (side === 'G' ? .75 : .4)) return; const foe = side === 'G' ? 'P' : 'G', T = {}; for (const u of S.u) if (u.side === side && u.path.length && at(u.path[0], foe).length) T[u.path[0]] = 1; const L = Object.keys(T).map(r => ({ r, f: Z.forecast(Z.joiners(r, side), r) })).filter(t => t.f.ratio < 1.6).sort((a, b) => a.f.ratio - b.f.ratio); if (L[0]) return this.strike(L[0].r, R[L[0].r].terrain.includes('river') ? 'cross' : 'def', side);
         if (side === 'P') { const g = G(u => u.type === 'arm' && u.path.length && !u.cut).sort((a, b) => dist('R16')[a.at] - dist('R16')[b.at])[0]; if (g && S.day > 1) { this.strike(g.at, 'move', 'P') && say(`連合軍機が${g.name}の移動を妨害`, { k: 'news' }); } }
       },
+      // 難しい相手: 突破を見たら、北の軍が南とつながる道へ下がり、パリの前にも予備を残す
+      linkUp() {
+        const fr = r => own(r) && !at(r, 'G').length, send = (u, r) => { const p = Z.path(u, r); if (p && p.length && p.length < 4 && p.every(fr) && Z.room(r, 'P')) { u.path = p; u.prog = 0; u.why = 'link'; return true; } }; if (S.ctl.R11 !== 'G' && S.day < 3) return;
+        const need = r => own(r) && at(r, 'P').filter(u => !u.fort).length + A(u => u.path[u.path.length - 1] === r).length < LM.link; for (const r of ['R16', 'R17', 'R19', 'R20']) if (need(r)) { const u = A(u => !u.cut && !u.stuck && u.why !== 'link' && !['R16', 'R17', 'R19', 'R20', 'R13'].includes(u.at)).map(u => [u, Z.path(u, r)]).filter(x => x[1] && x[1].length && x[1].every(fr)).sort((a, b) => a[1].length - b[1].length)[0]; if (u) send(u[0], r); }
+      },
       // ---- 連合軍AI ----
       aiP() {
-        const fr = r => !at(r, 'G').length, front = r => R[r].adj.some(a => S.ctl[a] === 'G' && !(R[a].home && fr(a))), inc = r => S.u.filter(u => u.side === 'P' && u.path[u.path.length - 1] === r).length, C = Z.closers(), Zp = (u, p, why) => { if (u.path[0] !== p[0]) u.prog = 0; u.path = p; u.why = why; }, mood = F.mood, thr = mood === 'counter' ? .95 : mood === 'steady' ? 1.08 : 1.18;
+        const fr = r => !at(r, 'G').length, front = r => R[r].adj.some(a => S.ctl[a] === 'G' && !(R[a].home && fr(a))), inc = r => S.u.filter(u => u.side === 'P' && u.path[u.path.length - 1] === r).length, C = Z.closers(), Zp = (u, p, why) => { if (u.path[0] !== p[0]) u.prog = 0; u.path = p; u.why = why; }, mood = F.mood, thr = (mood === 'counter' ? .95 : mood === 'steady' ? 1.08 : 1.18) + LM.thr;
         for (const u of A()) if (u.path.length && (u.why === 'counter' ? fr(u.path[0]) || u.org < 32 : !fr(u.path[0]))) { u.path = []; u.prog = 0; }
         // 回廊や突破口への反撃。北と南から、届く部隊を集める
-        if (S.day >= 2) { const T = ['R16', 'R15', 'R17', 'R11', 'R19', 'R14', 'R12', 'R18'].filter(r => S.ctl[r] === 'G' && at(r, 'G').length).map(r => { const L = R[r].adj.flatMap(a => at(a, 'P')).filter(u => !u.fort && u.org > 45 && !u.path.length && !(u.at === 'R20' && at('R20', 'P').length < 3) && !(u.bef && F.dyn)); return { r, L, f: L.length ? Z.forecast(L, r) : null }; }).filter(t => t.f && t.f.ratio >= thr).map(t => ({ ...t, v: t.f.ratio + (['R16', 'R15', 'R17'].includes(t.r) ? .6 : 0) + rnd() * .4 })).sort((a, b) => b.v - a.v); let k = 0; for (const t of T) if (k < 2 && rnd() < (mood === 'counter' ? .85 : .65)) { k++; t.L.filter(u => !u.path.length).forEach(u => Zp(u, [t.r], 'counter')); if (t.L.some(u => u.id === 'A09') && ['R15', 'R16', 'R12'].includes(t.r) && !F.arras) { F.arras = 1; say('アラス方面で連合軍の反撃が始まる', { k: 'news' }); } } }
+        if (S.day >= 2) { const T = ['R16', 'R15', 'R17', 'R11', 'R19', 'R14', 'R12', 'R18'].filter(r => S.ctl[r] === 'G' && at(r, 'G').length).map(r => { const L = R[r].adj.flatMap(a => at(a, 'P')).filter(u => !u.fort && u.org > 45 && !u.path.length && !(u.at === 'R20' && at('R20', 'P').length < 3) && !(u.bef && F.dyn)); return { r, L, f: L.length ? Z.forecast(L, r) : null }; }).filter(t => t.f && t.f.ratio >= thr).map(t => ({ ...t, v: t.f.ratio + (['R16', 'R15', 'R17'].includes(t.r) ? .6 : 0) + rnd() * .4 })).sort((a, b) => b.v - a.v); let k = 0; for (const t of T) if (k < LM.k && rnd() < (mood === 'counter' ? .85 : .65) * LM.prob) { k++; t.L.filter(u => !u.path.length).forEach(u => Zp(u, [t.r], 'counter')); if (t.L.some(u => u.id === 'A09') && ['R15', 'R16', 'R12'].includes(t.r) && !F.arras) { F.arras = 1; say('アラス方面で連合軍の反撃が始まる', { k: 'news' }); } } }
         for (const u of A(u => !u.path.length && !u.late)) {
           if (u.stuck > S.day || u.out) continue; const n = R[u.at].adj.filter(a => !R[a].home), ex = n.filter(a => own(a) && fr(a) && Z.room(a, 'P')), mine = at(u.at, 'P').reduce((s, x) => s + Z.power(x, 'def'), 0) * Z.defMul(u.at), press = n.concat(R[u.at].adj.filter(a => R[a].home)).reduce((s, a) => s + at(a, 'G').reduce((q, x) => q + Z.power(x, 'atk'), 0), 0);
           if (S.day >= 3 && own('R13') && at('R13', 'P').length + inc('R13') < (S.day >= 6 ? 2 : 1) && u.at !== 'R13' && NORTH.includes(u.at) && (['R12', 'R14', 'R15', 'R16', 'R04', 'R19'].some(r => S.ctl[r] === 'G') || (S.ctl.R11 === 'G' && u.bef))) { const p = Z.path(u, 'R13'); if (p && p.length < 3 && p.every(fr)) { Zp(u, p, 'sea'); continue; } } // 港を空けない

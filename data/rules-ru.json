@@ -140,7 +140,9 @@
   "tank": 1,
   "mudSup": 0.6,
   "armLose": 4,
-  "kievSup": 1
+  "kievSup": 1,
+  "softHit": 0.35,
+  "softBack": 0.3
  },
  "ru": true
 }

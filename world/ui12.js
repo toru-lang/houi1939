@@ -1,0 +1,8 @@
+// 危機の山場の表示: 「次の一手」の上と、出来事の画面に、いま何が起きているかを出す
+(W => {
+  const { SHEET, ACT, ui: U } = W, S = () => U.S, G = () => U.G, nm = t => U.esc(U.nm(t)), day = d => G().jd(new Date(S().d0 + d * 864e5));
+  const now = () => S()?.sg?.cr?.now;
+  W.crisisLine = () => { const c = now(); if (!c) return ''; const q = W.CRI[c.k], h = c.hit && Object.keys(c.hit).length; return c.k === 'nuke' ? `${nm(c.a)}と${nm(c.b)}の対立。危険の針 ${Math.max(0, Math.min(100, Math.round(c.x)))} / 100` : c.k === 'plague' ? `${h}か国に広がった。ワクチンの完成まで ${Math.min(99, Math.round(c.v))}%` : `${h}か国に波及。始まりは${nm(c.t)}`; };
+  SHEET.crisis = () => { const c = now(), o = S().sg?.cr?.old || []; return { t: '危機の山場', h: `${c ? `<h3>${W.CRI[c.k][0]}</h3><p>${W.CRI[c.k][1]}。</p><p><b>${W.crisisLine()}</b></p>${U.bar(c.k === 'nuke' ? Math.min(100, Math.max(0, c.x)) : c.k === 'plague' ? c.v : Math.min(100, c.m / 24 * 100))}<p class="d">${day(c.d)}に始まった。${c.k === 'nuke' ? '針が100に届くと、限られた核の応酬が起きる。勝つ国は無い。' : c.k === 'plague' ? '大国の研究力が高いほど、早く終わる。' : '2年ほどで立ち直りに向かう。国々が助け合うほど早い。'}</p>` : '<p>いま、世界を揺らす危機は起きていない。</p>'}<h3>これまでの危機</h3>${o.slice().reverse().map(x => `<div class="wr"><span><strong>${W.CRI[x[0]][0]}</strong><small>${day(x[1])}〜${day(x[2])}</small></span><em>${x[3] === 'fire' ? '核が使われた' : '収まった'}</em></div>`).join('') || '<p class="d">まだ無い。</p>'}` }; };
+  const lt = W.logTop; W.logTop = () => (now() || S()?.sg?.cr?.old?.length ? `<button class="wr" data-a="open|crisis"><span><strong>${now() ? `いまの危機：${W.CRI[now().k][0]}` : 'これまでの危機'}</strong><small>${W.crisisLine() || '世界全体を揺らした出来事'}</small></span><em>›</em></button>` : '') + (lt ? lt() : '');
+})(window.WM);
