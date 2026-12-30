@@ -1,0 +1,282 @@
+[
+ {
+  "id": "G01",
+  "side": "G",
+  "type": "arm",
+  "name": "第6装甲師団",
+  "at": "N0",
+  "atk": 80,
+  "def": 60,
+  "speed": 1.8
+ },
+ {
+  "id": "G02",
+  "side": "G",
+  "type": "arm",
+  "name": "第7装甲師団",
+  "at": "C0",
+  "atk": 90,
+  "def": 60,
+  "speed": 1.8
+ },
+ {
+  "id": "G03",
+  "side": "G",
+  "type": "arm",
+  "name": "第3装甲師団",
+  "at": "C0",
+  "atk": 90,
+  "def": 60,
+  "speed": 1.8
+ },
+ {
+  "id": "G04",
+  "side": "G",
+  "type": "arm",
+  "name": "第17装甲師団",
+  "at": "C0",
+  "atk": 80,
+  "def": 60,
+  "speed": 1.6
+ },
+ {
+  "id": "G05",
+  "side": "G",
+  "type": "arm",
+  "name": "第11装甲師団",
+  "at": "S0",
+  "atk": 80,
+  "def": 60,
+  "speed": 1.8
+ },
+ {
+  "id": "G06",
+  "side": "G",
+  "type": "arm",
+  "name": "第16装甲師団",
+  "at": "S0",
+  "atk": 80,
+  "def": 70,
+  "speed": 1.6
+ },
+ {
+  "id": "G07",
+  "side": "G",
+  "type": "inf",
+  "name": "第18軍歩兵",
+  "at": "N0",
+  "atk": 60,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "G08",
+  "side": "G",
+  "type": "inf",
+  "name": "第16軍歩兵",
+  "at": "N0",
+  "atk": 60,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "G09",
+  "side": "G",
+  "type": "inf",
+  "name": "第9軍歩兵",
+  "at": "C0",
+  "atk": 70,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "G10",
+  "side": "G",
+  "type": "inf",
+  "name": "第4軍歩兵",
+  "at": "C0",
+  "atk": 70,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "G11",
+  "side": "G",
+  "type": "inf",
+  "name": "第6軍歩兵",
+  "at": "S0",
+  "atk": 70,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "G12",
+  "side": "G",
+  "type": "inf",
+  "name": "第17軍・ルーマニア混成",
+  "at": "S0",
+  "atk": 50,
+  "def": 60,
+  "speed": 1.0
+ },
+ {
+  "id": "G13",
+  "side": "G",
+  "type": "art",
+  "name": "中央軍集団砲兵",
+  "at": "C0",
+  "atk": 80,
+  "def": 50,
+  "speed": 0.8
+ },
+ {
+  "id": "G14",
+  "side": "G",
+  "type": "art",
+  "name": "南方軍集団砲兵",
+  "at": "S0",
+  "atk": 80,
+  "def": 50,
+  "speed": 0.8
+ },
+ {
+  "id": "A01",
+  "side": "P",
+  "type": "arm",
+  "name": "第3機械化軍団",
+  "at": "N1",
+  "atk": 70,
+  "def": 70,
+  "speed": 1.4
+ },
+ {
+  "id": "A02",
+  "side": "P",
+  "type": "arm",
+  "name": "第6機械化軍団",
+  "at": "C1",
+  "atk": 70,
+  "def": 60,
+  "speed": 1.4
+ },
+ {
+  "id": "A03",
+  "side": "P",
+  "type": "arm",
+  "name": "第8機械化軍団",
+  "at": "S2",
+  "atk": 80,
+  "def": 60,
+  "speed": 1.4
+ },
+ {
+  "id": "A04",
+  "side": "P",
+  "type": "arm",
+  "name": "第4機械化軍団",
+  "at": "S3",
+  "atk": 80,
+  "def": 70,
+  "speed": 1.4
+ },
+ {
+  "id": "A05",
+  "side": "P",
+  "type": "inf",
+  "name": "北西方面軍歩兵",
+  "at": "N2",
+  "atk": 50,
+  "def": 60,
+  "speed": 1.0
+ },
+ {
+  "id": "A06",
+  "side": "P",
+  "type": "inf",
+  "name": "レニングラード防衛歩兵",
+  "at": "N7",
+  "atk": 40,
+  "def": 80,
+  "speed": 0.8
+ },
+ {
+  "id": "A07",
+  "side": "P",
+  "type": "inf",
+  "name": "第10軍歩兵",
+  "at": "C1",
+  "atk": 50,
+  "def": 60,
+  "speed": 1.0
+ },
+ {
+  "id": "A08",
+  "side": "P",
+  "type": "inf",
+  "name": "第4軍歩兵",
+  "at": "C1",
+  "atk": 50,
+  "def": 60,
+  "speed": 1.0
+ },
+ {
+  "id": "A09",
+  "side": "P",
+  "type": "inf",
+  "name": "第13軍歩兵",
+  "at": "C2",
+  "atk": 50,
+  "def": 60,
+  "speed": 1.0
+ },
+ {
+  "id": "A10",
+  "side": "P",
+  "type": "inf",
+  "name": "第5軍歩兵",
+  "at": "S1",
+  "atk": 60,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "A11",
+  "side": "P",
+  "type": "inf",
+  "name": "第6軍歩兵",
+  "at": "S2",
+  "atk": 60,
+  "def": 70,
+  "speed": 1.0
+ },
+ {
+  "id": "A12",
+  "side": "P",
+  "type": "inf",
+  "name": "キーウ要塞地区歩兵",
+  "at": "S4",
+  "atk": 50,
+  "def": 80,
+  "speed": 0.8
+ },
+ {
+  "id": "A13",
+  "side": "P",
+  "type": "art",
+  "name": "西部方面軍砲兵",
+  "at": "C2",
+  "atk": 70,
+  "def": 50,
+  "speed": 0.8
+ },
+ {
+  "id": "A14",
+  "side": "P",
+  "type": "art",
+  "name": "南西方面軍砲兵",
+  "at": "S3",
+  "atk": 80,
+  "def": 50,
+  "speed": 0.8
+ }
+]

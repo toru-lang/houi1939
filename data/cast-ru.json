@@ -1,0 +1,1078 @@
+{
+ "sideP": "ソ連",
+ "people": [
+  {
+   "id": "leeb",
+   "side": "G",
+   "n": "ヴィルヘルム・フォン・レープ",
+   "post": "北方軍集団司令官",
+   "units": [
+    "G07"
+   ],
+   "fx": "北方で守ると防御 +6%、攻めると −3%",
+   "x": "レニングラードを包囲し、飢えさせる方針の下で封鎖を指揮した。戦後、戦争犯罪で有罪となった。",
+   "ph": {
+    "src": "img/f_leeb.webp",
+    "t": "1930年ごろ",
+    "cr": "Bundesarchiv / Albert Schröter",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1999-1206-500,_Wilhelm_Ritter_von_Leeb.jpg"
+   }
+  },
+  {
+   "id": "bock",
+   "side": "G",
+   "n": "フェードア・フォン・ボック",
+   "post": "中央軍集団司令官",
+   "units": [
+    "G09",
+    "G10",
+    "G13"
+   ],
+   "fx": "中央で、敵の逃げ道が2つ以下の地域への攻撃 +6%",
+   "x": "ミンスクとスモレンスクの大包囲を指揮した。10月以降もモスクワへの前進を求め、12月に退いた。",
+   "ph": {
+    "src": "img/bock.webp",
+    "t": "1939年ごろ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1977-120-11,_Fedor_von_Bock_(cropped).jpg"
+   }
+  },
+  {
+   "id": "rundstedt",
+   "side": "G",
+   "n": "ゲルト・フォン・ルントシュテット",
+   "post": "南方軍集団司令官",
+   "units": [
+    "G11",
+    "G12",
+    "G14"
+   ],
+   "fx": "南方の攻撃は夏に +4%、泥濘期からは −5%",
+   "x": "ロストフからの後退を認めるよう求め、12月初めに解任された。管区では多くのユダヤ人が殺害され、軍も協力した。",
+   "ph": {
+    "src": "img/rundstedt.webp",
+    "t": "1940年撮影",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L08129,_Gerd_v._Rundstedt.jpg"
+   }
+  },
+  {
+   "id": "guderian",
+   "side": "G",
+   "n": "ハインツ・グデーリアン",
+   "post": "第2装甲集団司令官",
+   "units": [
+    "G03",
+    "G04"
+   ],
+   "fx": "移動が1割速いが、補給率が5%下がる",
+   "x": "中央を先導し、8月にはキーウを閉じるため南へ向きを変えた。回想録は、軍の犯罪への関与を小さく描いたと批判されている。",
+   "ph": {
+    "src": "img/guderian.webp",
+    "t": "1941年撮影",
+    "cr": "Bundesarchiv / Ludwig Knobloch",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-139-1112-17,_Heinz_Guderian.jpg"
+   }
+  },
+  {
+   "id": "hoth",
+   "side": "G",
+   "n": "ヘルマン・ホート",
+   "post": "第3装甲集団司令官",
+   "units": [
+    "G02"
+   ],
+   "fx": "方面をまたぐ移動が3割速い",
+   "x": "ミンスクの北側の腕を率いた。11月、第17軍司令官として反ユダヤの命令を出した。戦後、戦争犯罪で有罪となった。",
+   "ph": {
+    "src": "img/r_hoth.webp",
+    "t": "1947年12月、高級将校裁判の被告として",
+    "cr": "米国ドイツ占領軍政府",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Hermann_Hoth,_defendant_in_High_Command_Trial.jpg"
+   }
+  },
+  {
+   "id": "kleist",
+   "side": "G",
+   "n": "エーヴァルト・フォン・クライスト",
+   "post": "第1装甲集団司令官",
+   "units": [
+    "G05",
+    "G06"
+   ],
+   "fx": "敵の装甲がいる地域への攻撃 +8%",
+   "x": "ドゥブノの大戦車戦を経て、キーウの東でグデーリアンと手を結んだ。戦後、ソ連で獄死した。",
+   "ph": {
+    "src": "img/f_kleist.webp",
+    "t": "1940年",
+    "cr": "Bundesarchiv / Fritz Hartmann",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0210-503,_General_Ewald_von_Kleist.jpg"
+   }
+  },
+  {
+   "id": "manstein",
+   "side": "G",
+   "n": "エーリヒ・フォン・マンシュタイン",
+   "post": "第56装甲軍団長",
+   "units": [
+    "G01"
+   ],
+   "fx": "最初の3ターン、第6装甲師団の移動が速い",
+   "x": "開戦4日でドヴィナ川の橋に達した。秋に第11軍司令官となり、反ユダヤの命令を出した。戦後、戦争犯罪で有罪となった。",
+   "ph": {
+    "src": "img/f_manstein.webp",
+    "t": "1938年",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H01757,_Erich_von_Manstein.jpg"
+   }
+  },
+  {
+   "id": "zhukov",
+   "side": "P",
+   "n": "ゲオルギー・ジューコフ",
+   "post": "西部方面軍司令官（10月から）",
+   "units": [
+    "A14"
+   ],
+   "fx": "13ターン目から、中央の反撃 +8%。予備も1ターンに1つ多く現れる",
+   "x": "レニングラードの後、モスクワの防衛を任され、12月に反攻へ移った。損害をいとわない指揮でも知られる。",
+   "ph": {
+    "src": "img/r_zhukov.webp",
+    "t": "1941年10月",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Zhukov_in_October_1941.jpg"
+   }
+  },
+  {
+   "id": "timoshenko",
+   "side": "P",
+   "n": "セミョーン・ティモシェンコ",
+   "post": "西部方面軍司令官（夏）",
+   "units": [
+    "A13",
+    "A09"
+   ],
+   "fx": "2〜12ターン目、中央の反撃 +8%。中央の部隊は損耗も5%多い",
+   "x": "スモレンスクで反撃を重ね、時間を稼いだ。代償は大きかった。",
+   "ph": {
+    "src": "img/r_timoshenko.webp",
+    "t": "1940年、演習場のティモシェンコとジューコフ",
+    "cr": "Mikhail Bernshtein",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%96%D1%83%D0%BA%D0%BE%D0%B2_%D0%B8_%D0%A2%D0%B8%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BA%D0%BE,_1940_%D0%B3%D0%BE%D0%B4.jpg"
+   }
+  },
+  {
+   "id": "budyonny",
+   "side": "P",
+   "n": "セミョーン・ブジョーンヌイ",
+   "post": "南西方面総司令官",
+   "units": [
+    "A04",
+    "A11",
+    "A12"
+   ],
+   "fx": "10ターン目まで、南方の部隊は下がる判断が遅い",
+   "x": "9月、キーウからの撤退を求めて解任された。スターリンは撤退を許さず、包囲は大きくなった。",
+   "ph": {
+    "src": "img/r_budyonny.webp",
+    "t": "1941年11月7日、赤の広場の閲兵式",
+    "cr": "ロシア国防省",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Semyon_Budyonny_2.jpg"
+   }
+  },
+  {
+   "id": "voroshilov",
+   "side": "P",
+   "n": "クリメント・ヴォロシーロフ",
+   "post": "北西方面総司令官",
+   "units": [
+    "A05",
+    "A06"
+   ],
+   "fx": "9ターン目まで、北方への攻撃を受けると敵に +6%",
+   "x": "レニングラードの防衛を立て直せず、9月にジューコフと交代した。大粛清にも深く関わった。",
+   "ph": {
+    "src": "img/r_voroshilov.webp",
+    "t": "1938年",
+    "cr": "Fyodor Kislov / TASS",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BB%D0%B8%D0%BC%D0%B5%D0%BD%D1%82_%D0%92%D0%BE%D1%80%D0%BE%D1%88%D0%B8%D0%BB%D0%BE%D0%B2_(1938).jpg"
+   }
+  },
+  {
+   "id": "konev",
+   "side": "P",
+   "n": "イワン・コーネフ",
+   "post": "カリーニン方面軍司令官",
+   "units": [],
+   "fx": "13ターン目から、ノヴゴロド・ヴャジマ・モジャイスクへの反撃 +5%",
+   "x": "10月にヴャジマで大敗したが、ジューコフの進言で残り、反攻の先鋒を担った。",
+   "ph": {
+    "src": "img/r_konev.webp",
+    "t": "1945年",
+    "cr": "撮影者不明",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ivan_Stepanovich_Konev_(cropped).jpg"
+   }
+  },
+  {
+   "id": "rokossovsky",
+   "side": "P",
+   "n": "コンスタンチン・ロコソフスキー",
+   "post": "第16軍司令官",
+   "units": [
+    "A02"
+   ],
+   "fx": "3ターン目から、スモレンスク・ヴャジマ・モジャイスクの防御 +6%",
+   "x": "大粛清で投獄と拷問を受け、1940年に釈放された。下がりながら守る戦い方で時間を稼いだ。",
+   "ph": {
+    "src": "img/r_rokossovsky.webp",
+    "t": "1941年12月、モスクワ前面。航空偵察の結果を地図で確かめる",
+    "cr": "撮影者の記載なし",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9A.%D0%9A._%D0%A0%D0%BE%D0%BA%D0%BE%D1%81%D1%81%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D1%83%D1%87%D0%B0%D0%B5%D1%82_%D0%BA%D0%B0%D1%80%D1%82%D1%83_%D1%81_%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%B0%D0%BC%D0%B8_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D0%BE%D0%B9_%D1%80%D0%B0%D0%B7%D0%B2%D0%B5%D0%B4%D0%BA%D0%B8.jpg"
+   }
+  },
+  {
+   "id": "vatutin",
+   "side": "P",
+   "n": "ニコライ・ワトゥーチン",
+   "post": "北西方面軍参謀長",
+   "units": [
+    "A01"
+   ],
+   "fx": "予備の現れる方面が、毎回少し変わる",
+   "x": "7月にソリツィで、マンシュタインの軍団を一時孤立させた。",
+   "ph": {
+    "src": "img/r_vatutin.webp",
+    "t": "1943年、部隊を視察中",
+    "cr": "撮影者の記載なし",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B8%D0%BC_%D1%84%D1%80%D0%BE%D0%BD%D1%82%D0%BE%D0%BC_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB_%D0%B0%D1%80%D0%BC%D0%B8%D0%B8_%D0%9D.%D0%A4._%D0%92%D0%B0%D1%82%D1%83%D1%82%D0%B8%D0%BD_%D0%BE%D0%B1%D1%8A%D0%B5%D0%B7%D0%B6%D0%B0%D0%B5%D1%82_%D0%B2%D0%BE%D0%B9%D1%81%D0%BA%D0%B0.jpg"
+   }
+  }
+ ],
+ "gear": [
+  {
+   "id": "pz3",
+   "side": "G",
+   "n": "III号戦車（50mm砲）",
+   "v": [
+    58,
+    45,
+    62
+   ],
+   "x": "装甲師団の主力。T-34の正面を抜くには、近づくか横へ回る必要があった。",
+   "ph": {
+    "src": "img/pz3.webp",
+    "t": "1939年9月、ポーランドのIII号戦車",
+    "cr": "Bundesarchiv / Rascheit",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-318-0083-30,_Polen,_Panzer_III_mit_Panzersoldaten.jpg"
+   }
+  },
+  {
+   "id": "pz4",
+   "side": "G",
+   "n": "IV号戦車（短砲身75mm）",
+   "v": [
+    68,
+    48,
+    60
+   ],
+   "x": "榴弾で陣地をたたく支援戦車。対装甲の威力は38ほどで、長砲身型は1942年から。",
+   "ph": {
+    "src": "img/pz4.webp",
+    "t": "1940年5月、フランスの短砲身型。1939年の写真ではない",
+    "cr": "Bundesarchiv / Erhardt Eckert",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-055-1599-31,_Frankreichfeldzug,_Panzer_IV.jpg"
+   }
+  },
+  {
+   "id": "t38",
+   "side": "G",
+   "n": "38(t)戦車",
+   "v": [
+    42,
+    38,
+    66
+   ],
+   "x": "チェコスロヴァキア製。軽くて速いが、T-34には力不足だった。",
+   "ph": {
+    "src": "img/f_t38.webp",
+    "t": "1940年6月、フランス",
+    "cr": "Bundesarchiv / Erich Borchert",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-769-0229-26,_Frankreich,_Panzersoldat,_Panzer_38(t).jpg"
+   }
+  },
+  {
+   "id": "sdkfz",
+   "side": "G",
+   "n": "Sd.Kfz.251 装甲兵車",
+   "v": [
+    25,
+    18,
+    70
+   ],
+   "x": "歩兵を戦車に付いて行かせる車両。行き渡った部隊は一部だけだった。",
+   "ph": {
+    "src": "img/sdkfz.webp",
+    "t": "1940年、ベルリン。1939年の写真ではない",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-801-0664-37,_Berlin,_Unter_den_Linden,_Sch%C3%BCtzenpanzer.jpg"
+   }
+  },
+  {
+   "id": "flak88",
+   "side": "G",
+   "n": "88mm高射砲",
+   "v": [
+    95,
+    10,
+    25
+   ],
+   "x": "KV-1を遠くから止められた、数少ない砲。",
+   "ph": {
+    "src": "img/r_flak88.webp",
+    "t": "2021年、英国の博物館の展示品（Flak 37）",
+    "cr": "www.mgaylard.co.uk",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:88_mm_Flak_37,_Fort_Nelson.jpg"
+   }
+  },
+  {
+   "id": "lefh",
+   "side": "G",
+   "n": "10.5cm榴弾砲 leFH 18",
+   "v": [
+    72,
+    8,
+    30
+   ],
+   "x": "歩兵師団の主力砲。多くは馬で引かれ、泥に足を取られた。",
+   "ph": {
+    "src": "img/lefh.webp",
+    "t": "1940年、フランスのリール付近。1939年の写真ではない",
+    "cr": "不明（J. M. Redding文書）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:German_howitzer_in_action_near_Lille,_France,_5_June_1940_(63-557).jpg"
+   }
+  },
+  {
+   "id": "pak36",
+   "side": "G",
+   "n": "37mm対戦車砲 Pak 36",
+   "v": [
+    35,
+    8,
+    45
+   ],
+   "x": "T-34とKVにはほとんど効かず、兵は「ドアノッカー」と呼んだ。",
+   "ph": {
+    "src": "img/mgpak.webp",
+    "t": "1939年9月26日、ワルシャワ近郊ヴウォヒを撃つ3.7cm砲",
+    "cr": "不明（J. M. Redding文書）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:German_3.7_cm_PaK_at_W%C5%82ochy,_Poland,_26_September_1939_(63-586).jpg"
+   }
+  },
+  {
+   "id": "pak38",
+   "side": "G",
+   "n": "50mm対戦車砲 Pak 38",
+   "v": [
+    62,
+    10,
+    40
+   ],
+   "x": "数は少ないが、近距離ならT-34を撃ち抜けた。",
+   "ph": {
+    "src": "img/r_pak38.webp",
+    "t": "1943年、鉄道で運ばれるPak 38",
+    "cr": "Bundesarchiv / Karl Müller",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-297-1701-14,_Nachschub_per_Eisenbahn,_5-cm_Pak_38.jpg"
+   }
+  },
+  {
+   "id": "ju87",
+   "side": "G",
+   "n": "Ju 87 急降下爆撃機",
+   "v": [
+    78,
+    30,
+    75
+   ],
+   "x": "航空阻止の主役。泥濘期に入ると、残り回数が半分になる。",
+   "ph": {
+    "src": "img/f_ju87.webp",
+    "t": "1943年の撮影",
+    "cr": "Bundesarchiv / Richard Opitz",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-646-5188-17,_Flugzeuge_Junkers_Ju_87.jpg"
+   }
+  },
+  {
+   "id": "t34",
+   "side": "P",
+   "n": "T-34（1941年型）",
+   "v": [
+    72,
+    68,
+    78
+   ],
+   "x": "傾いた装甲と広い履帯を持つ。車長が砲手を兼ねる2人用砲塔と無線不足で、部隊の連携は弱かった。",
+   "ph": {
+    "src": "img/r_t34.webp",
+    "t": "1942年6月撮影のT-34",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_169-0017,_Sowjetischer_Panzer_T-34_(cropped).jpg"
+   }
+  },
+  {
+   "id": "kv1",
+   "side": "P",
+   "n": "KV-1 重戦車",
+   "v": [
+    70,
+    88,
+    48
+   ],
+   "x": "ほとんどのドイツ戦車砲をはね返した。重さで橋を壊し、変速機の故障も多かった。",
+   "ph": {
+    "src": "img/r_kv1.webp",
+    "t": "1941年11月、第17戦車旅団のKV-1と乗員",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:KV-1_tank_crew_(17th_Tank_Bridage).jpg"
+   }
+  },
+  {
+   "id": "bt7",
+   "side": "P",
+   "n": "BT-7 快速戦車",
+   "v": [
+    45,
+    25,
+    85
+   ],
+   "x": "道路では非常に速いが、装甲は薄い。夏のうちに多くが失われた。",
+   "ph": {
+    "src": "img/r_bt7.webp",
+    "t": "1942年、ハンガリーの見本市に展示された捕獲車両",
+    "cr": "Fortepan / Nagy Gyula",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:N%C5%91i_portr%C3%A9_%C3%A9s_BT-7_k%C3%B6zepes_harckocsi_az_1942._%C3%A9vi_Nemzetk%C3%B6zi_V%C3%A1s%C3%A1ron._Fortepan_54203.jpg"
+   }
+  },
+  {
+   "id": "t26",
+   "side": "P",
+   "n": "T-26 軽戦車",
+   "v": [
+    43,
+    22,
+    45
+   ],
+   "x": "開戦時に最も数の多かった戦車。故障と燃料切れで捨てられた車両も多い。",
+   "ph": {
+    "src": "img/r_t26.webp",
+    "t": "ドイツ軍が捕獲したT-26",
+    "cr": "撮影者の記載なし",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Soviet_light_infantry_tank_T-26_captured_by_German_Wehrmacht.jpg"
+   }
+  },
+  {
+   "id": "f22",
+   "side": "P",
+   "n": "76mm野砲 F-22",
+   "v": [
+    65,
+    10,
+    45
+   ],
+   "x": "対戦車にも使えた野砲。ドイツ軍は捕獲した砲を改造して使った。",
+   "ph": {
+    "src": "img/r_f22.webp",
+    "t": "1941年秋、トゥーラで修理中のF-22",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Repair_of_the_Soviet_F-22_76_mm_gun.jpg"
+   }
+  },
+  {
+   "id": "zis3",
+   "side": "P",
+   "n": "76mm野砲 ZiS-3",
+   "v": [
+    68,
+    10,
+    50
+   ],
+   "x": "最終盤だけの限定カード。1941年12月に試作砲が前線へ出たばかりで、量産は翌年から。"
+  },
+  {
+   "id": "m30",
+   "side": "P",
+   "n": "122mm榴弾砲 M-30",
+   "v": [
+    80,
+    10,
+    32
+   ],
+   "x": "師団砲兵の重い砲。守りの拠点を支えた。",
+   "ph": {
+    "src": "img/r_m30.webp",
+    "t": "2021年、英国の博物館の展示品",
+    "cr": "mgaylard.co.uk",
+    "lic": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:122_mm_Howitzer_M1938,_Fort_Nelson.jpg"
+   }
+  },
+  {
+   "id": "bm13",
+   "side": "P",
+   "n": "BM-13 カチューシャ",
+   "v": [
+    85,
+    5,
+    65
+   ],
+   "x": "多連装ロケット砲。7月14日にオルシャで初めて使われた。撃つと、次まで3ターンかかる。",
+   "ph": {
+    "src": "img/r_bm13.webp",
+    "t": "独ソ戦中、一斉射撃を行う部隊",
+    "cr": "Zelma / Георгий Зельма",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_303890_A_battery_of_Katyusha_during_the_1941-1945_Great_Patriotic_War.jpg"
+   }
+  },
+  {
+   "id": "il2",
+   "side": "P",
+   "n": "Il-2 襲撃機（単座型）",
+   "v": [
+    70,
+    45,
+    72
+   ],
+   "x": "装甲板で守られた地上攻撃機。1941年は数が少なく、航空阻止は全体で3回だけ。",
+   "ph": {
+    "src": "img/r_il2.webp",
+    "t": "記録映画『モスクワの反撃』（1942年）の一場面",
+    "cr": "Ilya Kopalin（監督）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Moscow_Strikes_Back_16-50_Sturmoviks_lined_up.jpg"
+   }
+  }
+ ],
+ "sites": [
+  {
+   "id": "C1",
+   "k": "fort",
+   "n": "ブレスト要塞",
+   "fx": "最初の2ターン、西からの攻撃を8%下げ、占領直後の補給も少し遅らせる",
+   "x": "国境の古い要塞。守備隊の一部は、包囲されてからも1か月近く抵抗を続けた。"
+  },
+  {
+   "id": "C2",
+   "k": "rail",
+   "n": "ミンスク鉄道結節",
+   "fx": "占領の次のターンから、補給の中継点になる",
+   "x": "ベラルーシの首都。占領後にゲットーが作られ、数万人のユダヤ人が殺害された。"
+  },
+  {
+   "id": "N2",
+   "k": "bridge",
+   "n": "ダウガヴァ川の橋梁",
+   "fx": "占領の次のターンから中継点。3ターン目までに取ると、北方の装甲が8%速くなる",
+   "x": "6月26日、ドイツ軍がダウガフピルスで橋を無傷で押さえた。"
+  },
+  {
+   "id": "N3",
+   "k": "rail",
+   "n": "プスコフ鉄道結節",
+   "fx": "占領の次のターンから、補給の中継点になる",
+   "x": "レニングラードへ向かう鉄道の分かれ目。"
+  },
+  {
+   "id": "C3",
+   "k": "rail",
+   "n": "オルシャ鉄道結節",
+   "fx": "ドニプロ川を渡る要所。中継点にはならない",
+   "x": "7月14日、カチューシャがこの駅へ向けて初めて一斉射撃を行った。"
+  },
+  {
+   "id": "C4",
+   "k": "fort",
+   "n": "スモレンスク",
+   "fx": "占領の次のターンから中継点。ここを保てなければ敗北になる",
+   "x": "モスクワ街道の古い城塞都市。2か月続いた戦いで、ドイツ軍の前進は大きく遅れた。",
+   "ph": {
+    "src": "img/r_C4.webp",
+    "t": "1941年9月、スモレンスクの大聖堂",
+    "cr": "Werner Laudon",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:04a3c_Smolensk_-_Kathedrale_(28-9-1941).jpg"
+   }
+  },
+  {
+   "id": "S4",
+   "k": "bridge",
+   "n": "キーウ要塞地区とドニプロ川の渡河点",
+   "fx": "占領の次のターンから中継点。渡河 −18%、大都市の防御 +50%",
+   "x": "9月の包囲で、ソ連の南西方面軍は壊滅した。",
+   "ph": {
+    "src": "img/r_S4.webp",
+    "t": "1941年9月、壊れた橋のそばに架けられた浮橋",
+    "cr": "Bundesarchiv / Heinz Mittelstaedt",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L20392,_Kiew,_Pioniere_errichten_Pontonbr%C3%BCcke.jpg"
+   }
+  },
+  {
+   "id": "S6",
+   "k": "factory",
+   "n": "ハルキウ工業地帯",
+   "fx": "占領の次のターンから中継点。ソ連の予備が現れる速さが、少し落ちる",
+   "x": "戦車工場は、占領前にウラルへ疎開していた。",
+   "ph": {
+    "src": "img/r_S6.webp",
+    "t": "1941年、占領下のハルキウの広場",
+    "cr": "Emil Roth",
+    "lic": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Charkiw_(Charkow)_Freiheitsplatz_1941.jpg"
+   }
+  },
+  {
+   "id": "N6",
+   "k": "port",
+   "n": "ラドガ湖の補給路",
+   "fx": "取るとレニングラードへの補給が4割まで落ち、封鎖になる",
+   "x": "冬は凍った湖の上を車列が走り、食料を運び、市民を逃がした。"
+  },
+  {
+   "id": "N7",
+   "k": "fort",
+   "n": "レニングラード防衛線",
+   "fx": "大都市の防御 +50%。封鎖中は守りが弱る",
+   "x": "ドイツ軍は市街へ突入せず、封鎖で飢えさせる方針をとった。",
+   "ph": {
+    "src": "img/r_N7.webp",
+    "t": "1941年12月、モスクワ大通りを前線へ向かう部隊",
+    "cr": "RIA Novosti archive / Boris Kudoyarov",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_178610_Moscow_Avenue_in_Leningrad_led_to_the_front_during_the_1941-1945_Great_Patriotic_War.jpg"
+   }
+  },
+  {
+   "id": "C6",
+   "k": "fort",
+   "n": "モジャイスク線",
+   "fx": "森と防衛線で、防御は合わせて約 +43%",
+   "x": "モスクワの西に急いで築かれた防衛線。多くの市民、とくに女性が掘った。",
+   "ph": {
+    "src": "img/r_C6.webp",
+    "t": "1941年12月、モスクワ西方のドイツ兵",
+    "cr": "Wilhelm Gierse 旧蔵",
+    "lic": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Soldiers_on_guard_in_December_1941_to_the_west_of_Moscow.jpg"
+   }
+  },
+  {
+   "id": "C7",
+   "k": "rail",
+   "n": "モスクワ鉄道中心",
+   "fx": "ソ連最大の補給源。トゥーラと合わせて、守りがさらに +15%",
+   "x": "全国の線路が集まり、新しい部隊を各方面へ送り出した。",
+   "ph": {
+    "src": "img/r_C7.webp",
+    "t": "1941年10月、モスクワ市内のバリケード",
+    "cr": "Leonid Dorensky / TASS",
+    "lic": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Barricades_in_Moscow_October_1941.jpg"
+   }
+  },
+  {
+   "id": "TU",
+   "k": "factory",
+   "n": "トゥーラ武器工場",
+   "fx": "モスクワの防衛線の一部として、モスクワの防御に含まれる",
+   "x": "モスクワの南にある古い兵器の町。労働者の部隊も加わって守り、最後まで落ちなかった。"
+  },
+  {
+   "id": "PR",
+   "k": "exit",
+   "n": "プリピャチ湿地",
+   "fx": "部隊は通れない。中央と南方は、オルシャまで進むとつながる",
+   "x": "ベラルーシとウクライナの間に広がる大湿地。"
+  }
+ ],
+ "notes": [
+  {
+   "n": "これは絶滅戦争だった",
+   "x": "ドイツはソ連との戦争を、最初から「絶滅戦争」として計画した。住民から食料を奪って飢えさせ、支配地を作り替えるつもりだった。ソ連の死者は、軍人と市民を合わせて約2,700万人とされる。"
+  },
+  {
+   "n": "後方で行われた大量殺害",
+   "x": "前線のすぐ後ろで、親衛隊の行動部隊（アインザッツグルッペン）や警察が、ユダヤ人、共産党員、ロマの人々を組織的に射殺した。国防軍も協力した。9月29日と30日には、キーウのバビ・ヤールで3万3千人以上のユダヤ人が殺害された。"
+  },
+  {
+   "n": "ソ連軍の捕虜",
+   "x": "1941年に捕虜となった人の多くが、飢え、寒さ、病気、処刑で亡くなった。戦争全体では約570万人のうち約330万人が死亡したとされる。このゲームで「降伏」した師団の後にも、この現実があった。"
+  },
+  {
+   "n": "レニングラードの封鎖",
+   "x": "封鎖は1941年9月8日から872日間続いた。ドイツ軍は、市民を飢えさせることを意図していた。餓死を中心に、80万人前後の市民が亡くなったとされる。"
+  },
+  {
+   "n": "ソ連側の犯罪",
+   "x": "内務人民委員部（NKVD）は、撤退の前にリヴィウなどの監獄で、多数の政治犯を殺害した。8月の命令は、降伏した兵を裏切り者とし、家族にも罰を与えた。撤退を許さない命令は、キーウなどの包囲をさらに大きくした。これらも重大な犯罪や過ちだが、ドイツの絶滅政策と同じものとして並べることはできない。"
+  },
+  {
+   "n": "冬だけが理由ではない",
+   "x": "ドイツ軍の失速は、寒さの前から始まっていた。鉄道は線路の幅が違い、改修が必要だった。車両は減り、補充は足りず、ソ連は失った師団を次々に作り直した。",
+   "ph": {
+    "src": "img/r_mud.webp",
+    "t": "1941年10月、泥にまみれた装甲兵車",
+    "cr": "Bundesarchiv / Götze",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-140-1210-26A,_Russland-Mitte,_Sch%C3%BCtzenpanzer_im_Schlamm.jpg"
+   }
+  },
+  {
+   "n": "「シベリア師団」の実際",
+   "x": "極東から来た師団がモスクワを救った、という話は有名だが、誇張がある。反攻の主力は、秋の間に各地で編成された新しい軍だった。"
+  },
+  {
+   "n": "14個師団という数",
+   "x": "実際の兵力は、ドイツ軍が約150個師団、ソ連西部が約170個師団の規模だった。このゲームの両軍14個師団は、実在の名前を借りた作戦集団の象徴である。"
+  },
+  {
+   "n": "このゲームが数えないもの",
+   "x": "捕虜の数と市民の被害は、点数、実績、勝利条件にしない。虐殺を行わせる選択肢もない。史実ノートの内容は、遊び方によって変わらない。"
+  }
+ ],
+ "use": {
+  "G01": [
+   "t38",
+   "pz4"
+  ],
+  "G02": [
+   "t38",
+   "pz4",
+   "sdkfz"
+  ],
+  "G03": [
+   "pz3",
+   "pz4",
+   "sdkfz"
+  ],
+  "G04": [
+   "pz3",
+   "pz4",
+   "sdkfz"
+  ],
+  "G05": [
+   "pz3",
+   "pz4",
+   "sdkfz"
+  ],
+  "G06": [
+   "pz3",
+   "pz4",
+   "sdkfz"
+  ],
+  "G07": [
+   "pak36",
+   "pak38",
+   "lefh"
+  ],
+  "G08": [
+   "pak36",
+   "pak38",
+   "lefh"
+  ],
+  "G09": [
+   "pak36",
+   "pak38",
+   "lefh"
+  ],
+  "G10": [
+   "pak36",
+   "pak38",
+   "lefh"
+  ],
+  "G11": [
+   "pak36",
+   "pak38",
+   "lefh"
+  ],
+  "G12": [
+   "pak36",
+   "pak38",
+   "lefh"
+  ],
+  "G13": [
+   "lefh",
+   "flak88"
+  ],
+  "G14": [
+   "lefh",
+   "flak88"
+  ],
+  "A01": [
+   "kv1",
+   "bt7",
+   "t26"
+  ],
+  "A02": [
+   "t34",
+   "kv1",
+   "bt7"
+  ],
+  "A03": [
+   "t34",
+   "kv1",
+   "t26"
+  ],
+  "A04": [
+   "t34",
+   "kv1",
+   "bt7"
+  ],
+  "A05": [
+   "f22",
+   "t26"
+  ],
+  "A06": [
+   "f22",
+   "t26"
+  ],
+  "A07": [
+   "f22",
+   "t26"
+  ],
+  "A08": [
+   "f22",
+   "t26"
+  ],
+  "A09": [
+   "f22",
+   "t26"
+  ],
+  "A10": [
+   "f22",
+   "t26"
+  ],
+  "A11": [
+   "f22",
+   "t26"
+  ],
+  "A12": [
+   "f22",
+   "t26"
+  ],
+  "A13": [
+   "m30",
+   "bm13"
+  ],
+  "A14": [
+   "m30",
+   "bm13"
+  ]
+ },
+ "events": {
+  "tank": {
+   "d": "1941年6月末",
+   "t": "未知の戦車",
+   "G": [
+    "前線から報告。「37mm砲が、はね返される」。敵にT-34とKV-1がいる。どう止める？",
+    {
+     "flak": {
+      "n": "88mm高射砲を前へ",
+      "good": "砲兵のいる地域では、敵装甲への攻撃と防御がさらに +8%",
+      "bad": "砲兵がいない地域には効かない"
+     },
+     "pak": {
+      "n": "Pak 38を歩兵へ",
+      "good": "歩兵の守りが敵装甲に強くなる（T-34の優位を6割減らし、さらに +6%）",
+      "bad": "攻める側では効かない"
+     }
+    }
+   ]
+  },
+  "kiev": {
+   "d": "1941年8月",
+   "t": "キーウか、モスクワか",
+   "G": [
+    "キーウには、ソ連軍の大部隊が残っている。中央の道も開いている。",
+    {
+     "south": {
+      "n": "南下してキーウを囲む",
+      "good": "キーウ周辺への攻撃 +18%（5ターン）",
+      "bad": "中央への攻撃 −10%（5ターン）"
+     },
+     "moscow": {
+      "n": "モスクワへ直進",
+      "good": "中央への攻撃 +10%（6ターン）",
+      "bad": "南の側面で、敵の反撃 +12%（6ターン）"
+     },
+     "both": {
+      "n": "両方へ分ける",
+      "good": "中央と南方への攻撃 +6%（4ターン）",
+      "bad": "全軍の補給率が1割下がる（4ターン）"
+     }
+    }
+   ]
+  },
+  "lenin": {
+   "d": "1941年9月",
+   "t": "レニングラード",
+   "G": [
+    "北方の部隊が、大都市の近くまで来た。史実のドイツ軍は封鎖を選び、市民を飢えさせようとした。軍事上の配置を決める。",
+    {
+     "storm": {
+      "n": "市街を攻める",
+      "good": "ラドガ南岸と市街への攻撃 +25%（4ターン）",
+      "bad": "北方の全師団が、組織率 −15、兵力 −6"
+     },
+     "hold": {
+      "n": "包囲線を保つ",
+      "good": "北方の装甲1個師団を、中央へ回す",
+      "bad": "北方の決着は遠のく"
+     },
+     "thin": {
+      "n": "北を薄くし、中央へ",
+      "good": "北方の装甲と歩兵1個師団を、中央へ回す",
+      "bad": "北方で敵の反撃 +12%（9ターン）"
+     }
+    }
+   ]
+  },
+  "winter": {
+   "d": "1941年10月",
+   "t": "冬装備か、進撃か",
+   "G": [
+    "列車の数は限られている。冬服を送れば、弾薬が減る。",
+    {
+     "gear": {
+      "n": "冬装備を前へ送る",
+      "good": "厳冬のペナルティが大きく軽くなる",
+      "bad": "全軍の補給率が1割下がる（3ターン）"
+     },
+     "ammo": {
+      "n": "弾薬と燃料を優先",
+      "good": "全軍の攻撃 +8%（2ターン）",
+      "bad": "厳冬のペナルティをそのまま受ける"
+     }
+    }
+   ]
+  },
+  "mud": {
+   "d": "1941年10月下旬",
+   "t": "泥の海",
+   "G": [
+    "秋の雨で道が消えた。移動は半分、補給は6割に落ちる。",
+    {
+     "rest": {
+      "n": "止まって立て直す",
+      "good": "全師団の組織率 +25、兵力 +6",
+      "bad": "攻撃 −15%（2ターン）"
+     },
+     "push": {
+      "n": "泥の中を押す",
+      "good": "攻撃 +12%、包囲した敵の消耗も増える（2ターン）",
+      "bad": "装甲の損耗が増え、敵の反撃 +10%"
+     },
+     "rail": {
+      "n": "鉄道の改修を急ぐ",
+      "good": "補給の届く距離が1地域延び、中継点もすぐ使える",
+      "bad": "攻撃 −8%（2ターン）"
+     }
+    }
+   ]
+  }
+ },
+ "miles": {
+  "C2": [
+   "ミンスク",
+   6,
+   "東の口がふさがり、国境の部隊は補給から切り離された。次のターンから、鉄道の中継点が使える。",
+   "占領の後、市内にゲットーが作られ、数万人のユダヤ人が殺害された。"
+  ],
+  "C4": [
+   "スモレンスク",
+   24,
+   "モスクワへの門に着いた。だが鉄道の線路幅が違い、補給はここから細くなる。",
+   "捕虜となった多くのソ連兵が、屋根も食料もない収容所で命を落とした。"
+  ],
+  "N": [
+   "レニングラードの封鎖",
+   78,
+   "ラドガ湖の南岸を押さえ、街への補給は湖を渡る細い道だけになった。",
+   "封鎖は872日間続いた。ドイツ軍は飢えを武器にし、80万人前後の市民が亡くなったとされる。"
+  ],
+  "S4": [
+   "キーウ",
+   89,
+   "南方最大の都市と渡河点を押さえた。次のターンから、中継点が使える。",
+   "9月29日と30日、郊外のバビ・ヤールで3万3千人以上のユダヤ人が殺害された。撤退を許さなかったスターリンの命令は、ソ連軍の包囲を大きくした。"
+  ],
+  "C5": [
+   "ヴャジマ",
+   107,
+   "",
+   ""
+  ],
+  "C6": [
+   "モジャイスク線の突破",
+   118,
+   "",
+   ""
+  ],
+  "C7": [
+   "モスクワ市街",
+   null,
+   "首都に入った。冬の反攻に耐え、18ターン目の終わりまで保てば、決定的勝利。",
+   "史実では、ドイツ軍はモスクワに入れなかった。"
+  ]
+ },
+ "hist": {
+  "2": [
+   "史実：リヴィウなどの監獄で、NKVDが撤退前に政治犯を殺害",
+   "ドイツ軍の占領後には、ユダヤ人への襲撃と射殺が続いた"
+  ],
+  "3": [
+   "史実：前線の後方で、行動部隊による大量殺害が広がる",
+   "ユダヤ人、共産党員、ロマの人々が標的にされた"
+  ],
+  "9": [
+   "史実：レニングラードの封鎖が始まる（9月8日）",
+   "872日間で、80万人前後の市民が亡くなったとされる"
+  ],
+  "11": [
+   "史実：バビ・ヤールの虐殺（9月29〜30日）",
+   "3万3千人以上のユダヤ人が、2日間で殺害された"
+  ],
+  "16": [
+   "史実：捕虜となったソ連兵の大量死",
+   "この冬までに、飢えと寒さと処刑で多数が亡くなった"
+  ]
+ }
+}

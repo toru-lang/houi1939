@@ -1,0 +1,146 @@
+{
+ "start": "1941-06-22",
+ "turnDays": 9.25,
+ "maxDays": 18,
+ "greatDay": 18,
+ "winDay": 18,
+ "greatShare": 2,
+ "killShare": 2,
+ "maxOwnLosses": 99,
+ "stack": 4,
+ "slices": 10,
+ "capName": "モスクワ",
+ "air": 6,
+ "airMove": 0.3,
+ "airSupply": 0.25,
+ "sovietDay": 99,
+ "types": {
+  "inf": {
+   "n": "歩兵",
+   "cutDrain": 11
+  },
+  "arm": {
+   "n": "装甲",
+   "cutDrain": 17
+  },
+  "art": {
+   "n": "砲兵",
+   "cutDrain": 13
+  }
+ },
+ "terrain": {
+  "plain": {
+   "n": "平原"
+  },
+  "river": {
+   "n": "河川",
+   "cross": -18
+  },
+  "forest": {
+   "n": "森",
+   "def": 12,
+   "armDays": 0.1,
+   "rough": true
+  },
+  "city": {
+   "n": "都市",
+   "def": 25,
+   "rough": true
+  },
+  "metro": {
+   "n": "大都市",
+   "def": 50,
+   "rough": true
+  },
+  "marsh": {
+   "n": "湿地",
+   "def": 10,
+   "days": 0.15,
+   "rough": true
+  },
+  "mount2": {
+   "n": "丘陵",
+   "def": 10
+  },
+  "line": {
+   "n": "ルーガ防衛線",
+   "def": 18
+  },
+  "line2": {
+   "n": "モジャイスク線",
+   "def": 28
+  }
+ },
+ "armorOpen": 20,
+ "armorRough": -12,
+ "artSupport": 30,
+ "pocketBonus": 60,
+ "portBonus": 5,
+ "enemyLowSupply": 0,
+ "supply": {
+  "byDistance": [
+   1,
+   1,
+   1,
+   0.8,
+   0.8,
+   0.6,
+   0.6,
+   0.4
+  ],
+  "thin": 0,
+  "low": 0,
+  "poor": 0,
+  "lowMod": 0,
+  "poorMod": 0,
+  "cutMod": -40
+ },
+ "combat": {
+  "defLoss": 50,
+  "attLoss": 19,
+  "pow": 0.8,
+  "hpShare": 0.16,
+  "noise": 0.08,
+  "stopOrg": 18,
+  "retreatOrg": 25,
+  "retreatHp": 6,
+  "artLoss": 0.4
+ },
+ "pocketDrain": 34,
+ "recover": 30,
+ "recoverMove": 14,
+ "ai": {
+  "react": 0.1,
+  "counter": 1.3,
+  "infPocketAttack": 1.35,
+  "bzuraDay": 99,
+  "bzuraTargets": [],
+  "bzura": 9
+ },
+ "x": {
+  "airDef": 25,
+  "airCross": 25,
+  "mud": 14,
+  "frost": 16,
+  "deep": 18,
+  "cap": 14,
+  "delay": 2,
+  "legs": {
+   "C7N7": 0.8,
+   "C7S7": 0.8,
+   "C6N6": 0.4,
+   "C5N5": 0.3,
+   "C6S6": 0.2,
+   "C3S3": 0.2,
+   "C4S4": 0.1
+  },
+  "kiev": 6,
+  "lenin": 9,
+  "winter": 12,
+  "tank": 1,
+  "mudSup": 0.6,
+  "armLose": 4,
+  "kievSup": 1
+ },
+ "ru": true
+}

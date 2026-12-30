@@ -1,0 +1,826 @@
+{
+ "fx": {
+  "guderian": 8,
+  "guderianOrg": 60,
+  "bock": 8,
+  "bockIn": [
+   "R01",
+   "R02",
+   "R03",
+   "R06",
+   "R07",
+   "R08",
+   "R09"
+  ],
+  "rundstedt": 5,
+  "rundSup": 1.08,
+  "rundIn": [
+   "SIL",
+   "SLO",
+   "R14",
+   "R15",
+   "R16",
+   "R17",
+   "R19",
+   "R20",
+   "R21",
+   "R22",
+   "R23",
+   "R24"
+  ],
+  "reichenau": 6,
+  "blaskowitz": 8,
+  "blaskOrg": 60,
+  "blaskRec": 1.15,
+  "kutrzeba": 10,
+  "bortnowski": -8,
+  "bortIn": [
+   "R01",
+   "R02",
+   "R03"
+  ],
+  "rommel": 8,
+  "kleeberg": 8,
+  "kleeDrain": 0.85,
+  "smigly": -5,
+  "smiglyDays": 2,
+  "smiglyLate": 12,
+  "smiglyLeave": 1.1,
+  "pz4": 6,
+  "sdkfz": 5,
+  "tpAtk": 8,
+  "tpDef": 6,
+  "bofors": 5,
+  "mg34": 5,
+  "pak": 6,
+  "fa75": 4,
+  "fa100": 5,
+  "cav": 5,
+  "siteDef": {
+   "R01": 6,
+   "R06": 5,
+   "R13": 5
+  },
+  "bridge": 6,
+  "siteRec": {
+   "R04": 1.1,
+   "R10": 1.15,
+   "R19": 1.1
+  },
+  "siteRecG": {
+   "R14": 1.1
+  },
+  "helDrain": 0.85,
+  "capLost": 0.92
+ },
+ "people": [
+  {
+   "id": "guderian",
+   "side": "G",
+   "n": "ハインツ・グデーリアン",
+   "post": "第19軍団長",
+   "units": [
+    "DE01"
+   ],
+   "fx": "突破後、次の移動の地形の遅れが半日短い。組織率60未満の敵への攻撃 +8%",
+   "x": "装甲の集中運用を推し進めた将軍。戦後の回想録は、軍の犯罪への関与を小さく描いたと批判されている。",
+   "ph": {
+    "src": "img/guderian.webp",
+    "t": "1941年撮影",
+    "cr": "Bundesarchiv / Ludwig Knobloch",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-139-1112-17,_Heinz_Guderian.jpg"
+   }
+  },
+  {
+   "id": "bock",
+   "side": "G",
+   "n": "フェードア・フォン・ボック",
+   "post": "北方軍集団司令官",
+   "units": [
+    "DE02",
+    "DE09",
+    "DE10"
+   ],
+   "fx": "北部で、退路が2本以下の敵への攻撃 +8%",
+   "x": "ポーランド戦役で北側の挟撃を指揮した。1941年には中央軍集団を率い、その後方地域では大規模な虐殺が起きた。",
+   "ph": {
+    "src": "img/bock.webp",
+    "t": "1939年ごろ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1977-120-11,_Fedor_von_Bock_(cropped).jpg"
+   }
+  },
+  {
+   "id": "rundstedt",
+   "side": "G",
+   "n": "ゲルト・フォン・ルントシュテット",
+   "post": "南方軍集団司令官",
+   "units": [
+    "DE05",
+    "DE11",
+    "DE13"
+   ],
+   "fx": "南部で補給 +8%。補給が満額でないときの攻撃 +5%",
+   "x": "南側の主攻を指揮した。1941年、ユダヤ人虐殺を正当化するライヒェナウの命令に賛同し、配下の軍に広めた。",
+   "ph": {
+    "src": "img/rundstedt.webp",
+    "t": "1940年撮影",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L08129,_Gerd_v._Rundstedt.jpg"
+   }
+  },
+  {
+   "id": "reichenau",
+   "side": "G",
+   "n": "ヴァルター・フォン・ライヒェナウ",
+   "post": "第10軍司令官",
+   "units": [
+    "DE03",
+    "DE04",
+    "DE06",
+    "DE08",
+    "DE12"
+   ],
+   "fx": "攻撃 +6%",
+   "x": "中央の主力を率いた。【注意】1941年10月、ユダヤ人虐殺を扇動する命令を兵に発した人物。軍事面の能力は、その責任を軽くしない。",
+   "ph": {
+    "src": "img/reichenau.webp",
+    "t": "1941年ごろ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B05284,_Walter_v._Reichenau.jpg"
+   }
+  },
+  {
+   "id": "blaskowitz",
+   "side": "G",
+   "n": "ヨハネス・ブラスコヴィッツ",
+   "post": "第8軍司令官",
+   "units": [
+    "DE07"
+   ],
+   "fx": "組織率60未満のとき、回復 +15%・防御 +8%",
+   "x": "ブズラ川で側面に反攻を受けた軍の司令官。占領下での親衛隊による殺害に抗議する文書を残した。戦後、戦犯裁判の開始時に死亡。",
+   "ph": {
+    "src": "img/blaskowitz.webp",
+    "t": "1939年12月",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-2004-004-05,_Johannes_Blaskowitz.jpg"
+   }
+  },
+  {
+   "id": "kutrzeba",
+   "side": "P",
+   "n": "タデウシュ・クトシェバ",
+   "post": "ポズナン軍司令官",
+   "units": [
+    "PL03",
+    "PL04"
+   ],
+   "fx": "反撃の攻撃 +10%",
+   "x": "ブズラ川の反攻を立案し、指揮した。ドイツ第8軍を一時押し返したが、包囲されて主力を失った。",
+   "ph": {
+    "src": "img/kutrzeba.webp",
+    "t": "1920〜30年代",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Tadeusz-kutrzeba.jpg"
+   }
+  },
+  {
+   "id": "bortnowski",
+   "side": "P",
+   "n": "ヴワディスワフ・ボルトノフスキ",
+   "post": "ポモジェ軍司令官",
+   "units": [
+    "PL01",
+    "PL02"
+   ],
+   "fx": "回廊（ヘル・トゥホラ・トルン）で退路が2本以下だと、防御 −8%",
+   "x": "細長い回廊の防衛という、難しい任務を負った。残った部隊はブズラ川の戦いに加わった。",
+   "ph": {
+    "src": "img/bortnowski.webp",
+    "t": "1938年以前",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Bortnowski_(-1938).jpg"
+   }
+  },
+  {
+   "id": "rommel",
+   "side": "P",
+   "n": "ユリウシュ・ルンメル",
+   "post": "ウッチ軍、のちワルシャワ軍司令官",
+   "units": [
+    "PL05",
+    "PL11"
+   ],
+   "fx": "都市での防御 +8%",
+   "x": "9月8日からワルシャワ防衛の全体を指揮した。ドイツのロンメル将軍とは別人。",
+   "ph": {
+    "src": "img/rommel.webp",
+    "t": "戦前（年は不明）",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:R%C3%B3mmel_Juliusz.jpg"
+   }
+  },
+  {
+   "id": "kleeberg",
+   "side": "P",
+   "n": "フランチシェク・クレーベルク",
+   "post": "ポレシエ独立作戦集団司令官",
+   "units": [
+    "PL12"
+   ],
+   "fx": "孤立中の組織率低下 −15%、防御 +8%",
+   "x": "最後まで戦った部隊の一つを率い、コックの戦いの後、10月6日に降伏した。ゲームでは南部予備を受け持つ。",
+   "ph": {
+    "src": "img/kleeberg.webp",
+    "t": "1939年以前",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Kleeberg.jpg"
+   }
+  },
+  {
+   "id": "smigly",
+   "side": "P",
+   "n": "エドヴァルト・ルィツ＝シミグウィ",
+   "post": "ポーランド軍最高司令官",
+   "units": [
+    "PL01",
+    "PL02",
+    "PL03",
+    "PL04",
+    "PL05",
+    "PL06",
+    "PL07",
+    "PL08",
+    "PL09",
+    "PL10",
+    "PL11",
+    "PL12"
+   ],
+   "fx": "開戦2日間の防御 −5%。12日目から退却の負担 +10%",
+   "x": "国土を広く守る配置は、同盟国の参戦を待つ政治的な事情もあった。通信の断絶で指揮は難しくなり、9月18日にルーマニアへ出国した。",
+   "ph": {
+    "src": "img/smigly.webp",
+    "t": "1937年",
+    "cr": "Harris & Ewing",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Marshal_Rydz-Smigly_LOC_hec_27123.jpg"
+   }
+  }
+ ],
+ "gear": [
+  {
+   "id": "pz1",
+   "side": "G",
+   "n": "I号戦車",
+   "v": [
+    18,
+    29,
+    60
+   ],
+   "x": "機銃だけの軽戦車。数が多く、訓練用の車両も実戦に使われた。",
+   "ph": {
+    "src": "img/pz1.webp",
+    "t": "1939年9月、ポーランドを進むI号戦車と歩兵",
+    "cr": "Bundesarchiv / Wagner",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-012-0035-11A,_Polen,_Panzer_I_und_Infanterie.jpg"
+   }
+  },
+  {
+   "id": "pz2",
+   "side": "G",
+   "n": "II号戦車",
+   "v": [
+    35,
+    33,
+    64
+   ],
+   "x": "20mm砲の軽戦車。1939年の装甲師団の主力だった。",
+   "ph": {
+    "src": "img/pz2.webp",
+    "t": "1939年9月、ブルダ川のほとり。I号・II号戦車と装甲車が並ぶ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1976-071-36,_Polen,_an_der_Brahe,_deutsche_Panzer.jpg"
+   }
+  },
+  {
+   "id": "pz3",
+   "side": "G",
+   "n": "III号戦車（初期型・少数）",
+   "v": [
+    60,
+    33,
+    64
+   ],
+   "x": "37mm砲を積む。1939年には、まだ少数しか配備されていない。",
+   "ph": {
+    "src": "img/pz3.webp",
+    "t": "1939年9月、ポーランドのIII号戦車",
+    "cr": "Bundesarchiv / Rascheit",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-318-0083-30,_Polen,_Panzer_III_mit_Panzersoldaten.jpg"
+   }
+  },
+  {
+   "id": "pz4",
+   "side": "G",
+   "n": "IV号戦車（短砲身）",
+   "v": [
+    70,
+    40,
+    58
+   ],
+   "x": "短い75mm砲で陣地を撃つ支援戦車。対戦車の火力は45。都市・要塞・河川への攻撃 +6%（首都を除く）。",
+   "ph": {
+    "src": "img/pz4.webp",
+    "t": "1940年5月、フランスの短砲身型。1939年の写真ではない",
+    "cr": "Bundesarchiv / Erhardt Eckert",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-055-1599-31,_Frankreichfeldzug,_Panzer_IV.jpg"
+   }
+  },
+  {
+   "id": "sdkfz",
+   "side": "G",
+   "n": "Sd.Kfz.251（少数）",
+   "v": [
+    20,
+    22,
+    62
+   ],
+   "x": "歩兵を運ぶ半装軌車。ごく少数が先に配備された。森や市街での攻撃 +5%（首都を除く）。",
+   "ph": {
+    "src": "img/sdkfz.webp",
+    "t": "1940年、ベルリン。1939年の写真ではない",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-801-0664-37,_Berlin,_Unter_den_Linden,_Sch%C3%BCtzenpanzer.jpg"
+   }
+  },
+  {
+   "id": "mgpak",
+   "side": "G",
+   "n": "MG34・3.7cm Pak 36",
+   "v": [
+    58,
+    0,
+    25
+   ],
+   "x": "歩兵の機関銃と対戦車砲。歩兵の反撃に防御 +5%、装甲の反撃に +6%。",
+   "ph": {
+    "src": "img/mgpak.webp",
+    "t": "1939年9月26日、ワルシャワ近郊ヴウォヒを撃つ3.7cm砲",
+    "cr": "不明（J. M. Redding文書）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:German_3.7_cm_PaK_at_W%C5%82ochy,_Poland,_26_September_1939_(63-586).jpg"
+   }
+  },
+  {
+   "id": "lefh",
+   "side": "G",
+   "n": "10.5cm leFH 18",
+   "v": [
+    80,
+    0,
+    20
+   ],
+   "x": "師団砲兵の主力の榴弾砲。都市・要塞・河川への攻撃を支援する。",
+   "ph": {
+    "src": "img/lefh.webp",
+    "t": "1940年、フランスのリール付近。1939年の写真ではない",
+    "cr": "不明（J. M. Redding文書）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:German_howitzer_in_action_near_Lille,_France,_5_June_1940_(63-557).jpg"
+   }
+  },
+  {
+   "id": "tp7",
+   "side": "P",
+   "n": "7TP",
+   "v": [
+    62,
+    37,
+    59
+   ],
+   "x": "37mm砲の軽戦車。1両ごとの力はI号・II号より上だが、数が少なかった。敵装甲への反撃 +8%、防御 +6%。",
+   "ph": {
+    "src": "img/tp7.webp",
+    "t": "1939年ごろの7TP",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:7TP_Polish_Tank.png"
+   }
+  },
+  {
+   "id": "tk",
+   "side": "P",
+   "n": "TK・TKS豆戦車",
+   "v": [
+    18,
+    20,
+    66
+   ],
+   "x": "偵察用の小さな装甲車両。多くは機銃だけを積む。",
+   "ph": {
+    "src": "img/tk.webp",
+    "t": "戦前のTK-3豆戦車",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Tankietka_TK-3_z_otwartymi_w%C5%82azami_(1-W-1659-5).jpg"
+   }
+  },
+  {
+   "id": "bofors",
+   "side": "P",
+   "n": "37mmボフォース・対戦車銃wz.35",
+   "v": [
+    65,
+    0,
+    25
+   ],
+   "x": "1939年のドイツ戦車なら、どれも撃ち抜ける力があった。装甲だけの攻撃に防御 +5%。",
+   "ph": {
+    "src": "img/bofors.webp",
+    "t": "1939年、第10自動車化騎兵旅団の37mm砲",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Dzialon_armaty_PPanc_wz_36.jpg"
+   }
+  },
+  {
+   "id": "fa75",
+   "side": "P",
+   "n": "75mm wz.1897野砲",
+   "v": [
+    68,
+    0,
+    22
+   ],
+   "x": "フランス系の速射野砲。歩兵の攻撃に防御 +4%。",
+   "ph": {
+    "src": "img/fa75.webp",
+    "t": "ワルシャワの軍事博物館の展示品（2006年）",
+    "cr": "Halibutt",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MWP_wz_1897_Schneider_75_mm_gun.JPG"
+   }
+  },
+  {
+   "id": "fa100",
+   "side": "P",
+   "n": "100mm wz.14/19榴弾砲",
+   "v": [
+    75,
+    0,
+    18
+   ],
+   "x": "第一次大戦期の設計を改良した榴弾砲。歩兵の反撃 +5%。",
+   "ph": {
+    "src": "img/fa100.webp",
+    "t": "原型のM.14榴弾砲。米国の展示品（2005年）",
+    "cr": "Sturmvogel 66",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:10cmFH14front.jpg"
+   }
+  },
+  {
+   "id": "cav",
+   "side": "P",
+   "n": "騎兵（下馬戦闘）",
+   "v": [
+    40,
+    0,
+    45
+   ],
+   "x": "馬で移動し、下りて銃と対戦車砲で戦うのが本領。森・川・街・湿地で防御 +5%。戦車へ槍で突撃したという話は、事実ではない。",
+   "ph": {
+    "src": "img/cav.webp",
+    "t": "1938年の教範より。wz.35対戦車銃を背負う騎兵",
+    "cr": "ポーランド陸軍省",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Polski_u%C5%82an_z_karabinem_przeciwpancernym_UR.jpg"
+   }
+  }
+ ],
+ "sites": [
+  {
+   "id": "R01",
+   "k": "port",
+   "n": "ヘル要塞・グディニャ港",
+   "fx": "防御 +6%。孤立時の消耗 −15%",
+   "x": "沿岸の要塞と軍港。ヘル半島の守備隊は、10月2日まで戦った。",
+   "ph": {
+    "src": "img/R01.webp",
+    "t": "1939年、ヘルのラスコフスキ砲台",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Laskowski_Battery_Hel_1939.tif"
+   }
+  },
+  {
+   "id": "R03",
+   "k": "bridge",
+   "n": "トルン橋梁",
+   "fx": "ここから川へ攻めると、攻撃 +6%。補給の中継点",
+   "x": "ヴィスワ川の渡河点。9月、撤退するポーランド軍が橋を爆破した。",
+   "ph": {
+    "src": "img/R03.webp",
+    "t": "開戦直後に破壊されたトルンの道路橋",
+    "cr": "不明",
+    "lic": "自由利用（著作権者の許可）",
+    "url": "https://commons.wikimedia.org/wiki/File:Most_drogowyTORU%C5%83.jpg"
+   }
+  },
+  {
+   "id": "R04",
+   "k": "rail",
+   "n": "ポズナン鉄道結節",
+   "fx": "部隊の回復 +10%。補給の中継点",
+   "x": "西部の鉄道が集まる街。戦線が後退し、大きな戦闘なしに占領された。",
+   "ph": {
+    "src": "img/R04.webp",
+    "t": "1920年代の絵はがき、ポズナン駅",
+    "cr": "Evropea（投稿者）",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Widok_na_dworzec_kolejowy_w_Poznaniu_podczas_dwudziestolecia_mi%C4%99dzywojennego.jpg"
+   }
+  },
+  {
+   "id": "R06",
+   "k": "fort",
+   "n": "モドリン要塞",
+   "fx": "防御 +5%（要塞の地形に加算）。補給の中継点",
+   "x": "首都の北を守る要塞。9月29日に降伏した。近くの村では、捕虜と住民が殺害された。",
+   "ph": {
+    "src": "img/R06.webp",
+    "t": "1939年9月、破壊されたモドリン要塞",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Zniszczone_budynki_Twierdzy_%22Modlin%22_(2-247).jpg"
+   }
+  },
+  {
+   "id": "R10",
+   "k": "factory",
+   "n": "ウッチ工業地帯",
+   "fx": "部隊の回復 +15%。補給の中継点",
+   "x": "繊維工業の大都市。占領後、ユダヤ系市民はゲットーに閉じ込められた。",
+   "ph": {
+    "src": "img/R10.webp",
+    "t": "1896年、ウッチのポズナンスキ紡績工場",
+    "cr": "Bronisław Wilkoszewski",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Bronis%C5%82aw_Wilkoszewski_%E2%80%93_Fabryka_Tow._Ak._Pozna%C5%84skiego.jpg"
+   }
+  },
+  {
+   "id": "R11",
+   "k": "rail",
+   "n": "ワルシャワ鉄道結節",
+   "fx": "最大の補給結節。失うとポーランド軍全体の補給 −8%",
+   "x": "全国の鉄道が集まる首都。9月28日に降伏した。空襲と砲撃で、多くの市民が亡くなった。",
+   "ph": {
+    "src": "img/R11.webp",
+    "t": "1938年ごろ、建設中のワルシャワ中央駅",
+    "cr": "Józef Fischer",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Dworzec_G%C5%82%C3%B3wny_-_wygl%C4%85d_w_1938.jpg"
+   }
+  },
+  {
+   "id": "R13",
+   "k": "fort",
+   "n": "ブレスト要塞",
+   "fx": "防御 +5%。東部の補給源（9月17日に停止）",
+   "x": "19世紀の要塞。ドイツ軍が占領した後、9月22日にソ連軍へ引き渡された。",
+   "ph": {
+    "src": "img/R13.webp",
+    "t": "1939年9月、ブレスト要塞に入るドイツ歩兵",
+    "cr": "Joachim Döhler",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Besetzung_der_Zitadelle_Brest-Litowsk_(1939).jpg"
+   }
+  },
+  {
+   "id": "R14",
+   "k": "factory",
+   "n": "シレジア工業地帯",
+   "fx": "ドイツ軍の回復 +10%。ドイツ側の補給入口に隣接",
+   "x": "炭鉱と製鉄の地域。ここから、ドイツ軍の主力が首都へ向かった。",
+   "ph": {
+    "src": "img/R14.webp",
+    "t": "1934年以前、ポーランド側シレジアの製鉄の街ホジュフ",
+    "cr": "Henryk Poddębski",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Polnisch_Ober-Schlesien_K%C3%B6nigsh%C3%BCtte_(Krolewska_Huta)_ante_1934_(67265182).jpg"
+   }
+  },
+  {
+   "id": "R19",
+   "k": "rail",
+   "n": "クラクフ",
+   "fx": "部隊の回復 +10%。南部の補給の中継点",
+   "x": "古都。9月6日に占領された。11月には、大学の教員たちが一斉に逮捕された。",
+   "ph": {
+    "src": "img/R19.webp",
+    "t": "1939年、破壊されたクラクフの車両基地",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Zniszczona_wagonownia_(2-264).jpg"
+   }
+  },
+  {
+   "id": "R22",
+   "k": "rail",
+   "n": "ルヴフ",
+   "fx": "東部の補給源（9月17日に停止）",
+   "x": "南東部の中心都市。ドイツ軍とソ連軍に囲まれ、9月22日にソ連軍へ降伏した。現在はウクライナのリヴィウ。",
+   "ph": {
+    "src": "img/R22.webp",
+    "t": "1932年、ルヴフ駅。パレスチナへの旅行団の見送り",
+    "cr": "J. Mehrer",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Lw%C3%B3w._Dworzec._Wycieczka_do_Palestyny_-01.jpg"
+   }
+  },
+  {
+   "id": "R24",
+   "k": "exit",
+   "n": "ルーマニア橋頭堡",
+   "fx": "脱出勝利の出口。9月17日の後、部隊が国外へ出られる",
+   "x": "同盟国の支援を待ち、最後に守る予定だった地域。多くの兵士が国境を越え、国外で戦い続けた。",
+   "ph": {
+    "src": "img/R24.webp",
+    "t": "1930年、国境の町クティの橋の開通式",
+    "cr": "不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Most_w_Kutach_(1930)b.jpg"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "n": "この戦役と市民",
+   "x": "1939年9月の侵攻では、空襲、砲撃、処刑で多くの市民が亡くなった。このゲームは、市民の被害を得点や評価の対象にしない。",
+   "ph": {
+    "src": "img/warsaw1945.webp",
+    "t": "1945年1月のワルシャワ。1944年の蜂起の後、計画的に破壊された姿で、1939年の写真ではない",
+    "cr": "Maciej Świerczyński",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Destroyed_Warsaw,_capital_of_Poland,_January_1945.jpg"
+   }
+  },
+  {
+   "n": "戦争犯罪",
+   "x": "ドイツ国防軍も、ポーランドで捕虜や住民の殺害に関わった。将軍の「特性」は作戦上の役割を表すだけで、人物への称賛ではない。"
+  },
+  {
+   "n": "騎兵神話",
+   "x": "「ポーランド騎兵が槍で戦車に突撃した」という話は、宣伝などで広まった誤り。騎兵は下馬して戦い、対戦車砲も備えていた。"
+  },
+  {
+   "n": "宣伝写真に注意",
+   "x": "国境の遮断機を動かすドイツ兵の有名な写真は、宣伝のための演出とされる。当時の写真にも、撮った側の意図がある。",
+   "ph": {
+    "src": "img/border.webp",
+    "t": "1939年9月、国境の遮断機",
+    "cr": "Bundesarchiv / Hans Sönnke",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1979-056-18A,_Polen,_Schlagbaum,_deutsche_Soldaten.jpg"
+   }
+  },
+  {
+   "n": "ソ連の侵攻",
+   "x": "9月17日、独ソの秘密議定書に沿って、ソ連も東から侵攻した。翌年、ソ連はカティンなどで約2万2千人のポーランド人捕虜らを殺害した。"
+  }
+ ],
+ "use": {
+  "DE01": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "DE02": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "DE03": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4",
+   "sdkfz"
+  ],
+  "DE04": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "DE05": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "DE06": [
+   "mgpak"
+  ],
+  "DE07": [
+   "mgpak"
+  ],
+  "DE08": [
+   "mgpak"
+  ],
+  "DE09": [
+   "mgpak"
+  ],
+  "DE10": [
+   "mgpak"
+  ],
+  "DE11": [
+   "mgpak"
+  ],
+  "DE13": [
+   "mgpak"
+  ],
+  "DE12": [
+   "lefh"
+  ],
+  "PL01": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL02": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL03": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL04": [
+   "cav",
+   "bofors",
+   "fa75"
+  ],
+  "PL05": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL06": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL07": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL08": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL09": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ],
+  "PL10": [
+   "tp7",
+   "tk",
+   "bofors"
+  ],
+  "PL11": [
+   "tp7",
+   "tk",
+   "bofors",
+   "fa75"
+  ],
+  "PL12": [
+   "bofors",
+   "fa75",
+   "fa100"
+  ]
+ }
+}

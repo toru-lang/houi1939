@@ -1,0 +1,181 @@
+{
+ "fr": true,
+ "start": "1940-05-10",
+ "turnDays": 2,
+ "maxDays": 18,
+ "greatDay": 18,
+ "winDay": 18,
+ "greatShare": 2,
+ "killShare": 2,
+ "maxOwnLosses": 99,
+ "stack": 5,
+ "slices": 10,
+ "capName": "パリ",
+ "air": 6,
+ "airMove": 0.3,
+ "airSupply": 0.3,
+ "sovietDay": 99,
+ "types": {
+  "inf": {
+   "n": "歩兵",
+   "cutDrain": 11
+  },
+  "arm": {
+   "n": "装甲",
+   "cutDrain": 17
+  },
+  "art": {
+   "n": "砲兵",
+   "cutDrain": 13
+  }
+ },
+ "terrain": {
+  "plain": {
+   "n": "平原"
+  },
+  "river": {
+   "n": "河川",
+   "cross": -20
+  },
+  "forest": {
+   "n": "森",
+   "def": 15,
+   "armDays": 0.15,
+   "rough": true
+  },
+  "ardennes": {
+   "n": "アルデンヌの森",
+   "def": 25,
+   "days": 0.4,
+   "rough": true
+  },
+  "city": {
+   "n": "都市",
+   "def": 25,
+   "rough": true
+  },
+  "metro": {
+   "n": "大都市",
+   "def": 55,
+   "rough": true
+  },
+  "fort": {
+   "n": "要塞",
+   "def": 45,
+   "rough": true
+  },
+  "maginot": {
+   "n": "マジノ線",
+   "def": 230,
+   "days": 0.3,
+   "rough": true
+  },
+  "mount2": {
+   "n": "丘陵",
+   "def": 10
+  },
+  "marsh": {
+   "n": "湿地",
+   "def": 10,
+   "days": 0.2,
+   "rough": true
+  },
+  "marsh2": {
+   "n": "海岸湿地",
+   "def": 60,
+   "days": 0.2,
+   "rough": true
+  }
+ },
+ "armorOpen": 25,
+ "armorRough": -15,
+ "artSupport": 35,
+ "pocketBonus": 70,
+ "portBonus": 5,
+ "enemyLowSupply": 20,
+ "supply": {
+  "byDistance": [
+   1,
+   1,
+   0.9,
+   0.75,
+   0.6,
+   0.45,
+   0.35
+  ],
+  "thin": 0.15,
+  "low": 0.7,
+  "poor": 0.45,
+  "lowMod": -15,
+  "poorMod": -30,
+  "cutMod": -40
+ },
+ "combat": {
+  "defLoss": 22,
+  "attLoss": 25,
+  "pow": 0.8,
+  "hpShare": 0.24,
+  "noise": 0.08,
+  "stopOrg": 18,
+  "retreatOrg": 14,
+  "retreatHp": 7,
+  "artLoss": 0.4
+ },
+ "pocketDrain": 26,
+ "recover": 20,
+ "recoverMove": 8,
+ "ai": {
+  "react": 0.1,
+  "counter": 1.3,
+  "infPocketAttack": 1.35,
+  "bzuraDay": 99,
+  "bzuraTargets": [],
+  "bzura": 9
+ },
+ "x": {
+  "dutch": 3,
+  "degaulle": 4,
+  "weygand": 5,
+  "dynamo": 9,
+  "halt": 7,
+  "belg": 10,
+  "rot": 14,
+  "italy": 16,
+  "open": 16,
+  "port": 0.55,
+  "portDrain": 2,
+  "airDef": 25,
+  "airCross": 25,
+  "cap1": 2,
+  "coastBy": 6,
+  "escGreat": 2,
+  "legs": {
+   "R09R12": 1.7,
+   "R11R19": 0.1,
+   "R11R18": 0.3,
+   "R17R19": 0,
+   "R19R20": 0.6,
+   "R17R20": 0.6,
+   "R16R17": -0.2,
+   "R18R19": 0.3,
+   "R12R15": 0.15,
+   "R04R12": 0.2,
+   "R06R12": 0.3,
+   "R07R12": 0.3,
+   "R04R13": 0.3,
+   "R03R13": 0.3,
+   "R20R24": 0.4,
+   "R18R21": 0.2,
+   "R23R24": 1,
+   "R12R13": 0.7,
+   "R13R14": 0.5,
+   "R13R15": 0.3
+  },
+  "alRec": 0.5,
+  "alRecInf": 0.75,
+  "evac0": 1,
+  "escDraw": 4,
+  "arden": 0,
+  "line": 6
+ }
+}

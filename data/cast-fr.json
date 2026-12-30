@@ -1,0 +1,1170 @@
+{
+ "sideP": "連合国",
+ "people": [
+  {
+   "id": "guderian",
+   "side": "G",
+   "n": "ハインツ・グデーリアン",
+   "post": "第19軍団長",
+   "units": [
+    "G01"
+   ],
+   "fx": "敵を破った次の移動が速い。「命令無視で前進」を選ぶと移動がさらに速いが、組織率 −12",
+   "x": "独断の前進を重ねた。戦後の回想録は、軍の犯罪への関与を小さく描いたと批判されている。",
+   "ph": {
+    "src": "img/guderian.webp",
+    "t": "1941年撮影",
+    "cr": "Bundesarchiv / Ludwig Knobloch",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-139-1112-17,_Heinz_Guderian.jpg"
+   }
+  },
+  {
+   "id": "rommel",
+   "side": "G",
+   "n": "エルヴィン・ロンメル",
+   "post": "第7装甲師団長",
+   "units": [
+    "G05"
+   ],
+   "fx": "移動が最も速い。補給は5%減り、孤立したときの消耗は3割増える",
+   "x": "師団は味方からも位置がつかめないほど先へ出た。1940年6月には、師団の進路上で投降した西アフリカ出身兵の殺害が起きている。",
+   "ph": {
+    "src": "img/f_rommel.webp",
+    "t": "1942〜43年ごろ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1973-012-43,_Erwin_Rommel.jpg"
+   }
+  },
+  {
+   "id": "kleist",
+   "side": "G",
+   "n": "エヴァルト・フォン・クライスト",
+   "post": "クライスト装甲集団司令官",
+   "units": [
+    "G02",
+    "G03"
+   ],
+   "fx": "第1・第2・第10装甲のうち2個以上で攻めると、攻撃 +6%",
+   "x": "アルデンヌを抜ける装甲部隊を束ねた。戦後、戦争犯罪で有罪となり、ソ連で獄死した。",
+   "ph": {
+    "src": "img/f_kleist.webp",
+    "t": "1940年",
+    "cr": "Bundesarchiv / Fritz Hartmann",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0210-503,_General_Ewald_von_Kleist.jpg"
+   }
+  },
+  {
+   "id": "bock",
+   "side": "G",
+   "n": "フェードア・フォン・ボック",
+   "post": "軍集団B司令官",
+   "units": [
+    "G06",
+    "G09",
+    "G10"
+   ],
+   "fx": "ベルギーとオランダで、配下の部隊の攻撃 +8%",
+   "x": "連合軍の主力を北へ引き付ける役を負った。侵攻した3か国は、いずれも戦う意思のない中立国だった。",
+   "ph": {
+    "src": "img/bock.webp",
+    "t": "1939年ごろ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1977-120-11,_Fedor_von_Bock_(cropped).jpg"
+   }
+  },
+  {
+   "id": "leeb",
+   "side": "G",
+   "n": "ヴィルヘルム・フォン・レープ",
+   "post": "軍集団C司令官",
+   "units": [
+    "G13"
+   ],
+   "fx": "ザールにいる間、マジノ線北部の守備を引き付ける（攻撃 +6%）",
+   "x": "マジノ線の正面で敵を動けなくした。戦後の裁判で、違法な命令を伝えた罪により有罪となった。",
+   "ph": {
+    "src": "img/f_leeb.webp",
+    "t": "1930年ごろ",
+    "cr": "Bundesarchiv / Albert Schröter",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1999-1206-500,_Wilhelm_Ritter_von_Leeb.jpg"
+   }
+  },
+  {
+   "id": "rundstedt",
+   "side": "G",
+   "n": "ゲルト・フォン・ルントシュテット",
+   "post": "軍集団A司令官",
+   "units": [
+    "G04",
+    "G07",
+    "G08",
+    "G11",
+    "G12",
+    "G14"
+   ],
+   "fx": "配下の補給が5%よい。5月24日ごろ、停止命令の決断を迫られる",
+   "x": "側面を心配し、装甲部隊の停止を支持した。のちの東部では、配下で大規模な虐殺が起きた。",
+   "ph": {
+    "src": "img/rundstedt.webp",
+    "t": "1940年撮影",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-L08129,_Gerd_v._Rundstedt.jpg"
+   }
+  },
+  {
+   "id": "manstein",
+   "side": "G",
+   "n": "エーリヒ・フォン・マンシュタイン",
+   "post": "計画の立案者（戦場には登場しない）",
+   "units": [],
+   "fx": "鎌作戦を選んだときの計画カード。部隊への効果はない",
+   "x": "アルデンヌを主攻とする案を出したが、作戦前に別の任務へ移され、突破の指揮はしていない。戦後、戦争犯罪で有罪となった。",
+   "ph": {
+    "src": "img/f_manstein.webp",
+    "t": "1938年",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H01757,_Erich_von_Manstein.jpg"
+   }
+  },
+  {
+   "id": "degaulle",
+   "side": "P",
+   "n": "シャルル・ド・ゴール",
+   "post": "第4機甲師団長",
+   "units": [
+    "A04"
+   ],
+   "fx": "反撃 +12%。ただし戦闘での組織率の低下が2割大きい",
+   "x": "編成途中の師団で反撃した。のちにロンドンから抗戦を呼びかけた。",
+   "ph": {
+    "src": "img/f_degaulle.webp",
+    "t": "1942年ごろ",
+    "cr": "Office of War Information, Overseas Picture Division",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:De_Gaulle-OWI.jpg"
+   }
+  },
+  {
+   "id": "gort",
+   "side": "P",
+   "n": "ゴート卿",
+   "post": "イギリス海外派遣軍（BEF）司令官",
+   "units": [
+    "A08",
+    "A09"
+   ],
+   "fx": "ダンケルクから脱出できる速さ +15%",
+   "x": "5月下旬、南への反撃より海岸への後退を選び、多くの兵を救う道を開いた。",
+   "ph": {
+    "src": "img/f_gort.webp",
+    "t": "1939年10月、アラス",
+    "cr": "Keating G (Lt), War Office official photographer",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Lord_Gort_(centre)_at_a_lunch_with_senior_officers_and_war_correspondents_at_the_Hotel_Moderne_in_Arras,_France,_15_October_1939._O454.jpg"
+   }
+  },
+  {
+   "id": "billotte",
+   "side": "P",
+   "n": "ガストン・ビヨット",
+   "post": "第1軍集団司令官",
+   "units": [
+    "A05",
+    "A06",
+    "A07",
+    "A12",
+    "A13"
+   ],
+   "fx": "5月21日までは、ベルギーに進んだ仏軍の防御 +5%",
+   "x": "3か国の軍をまとめる役だったが、権限も連絡手段も足りなかった。5月21日の事故で重傷を負い、2日後に死去。",
+   "ph": {
+    "src": "img/f_billotte.webp",
+    "t": "1928年、ラグビー選手との対面",
+    "cr": "Agence Rol / BnF",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:1-4-28,_Colombes_(rugby)_le_g%C3%A9n%C3%A9ral_Billotte_devant_les_%C3%A9quipiers_anglais_-_btv1b53197672r.jpg"
+   }
+  },
+  {
+   "id": "leopold",
+   "side": "P",
+   "n": "レオポルド3世",
+   "post": "ベルギー国王・軍総司令官",
+   "units": [
+    "A10"
+   ],
+   "fx": "5月28日にベルギー軍が降伏し、戦場から消える",
+   "x": "退路を断たれ、弾薬も尽きかけた軍の降伏を決めた。連合国への通告の時期や国に残る判断は、当時から評価が分かれている。",
+   "ph": {
+    "src": "img/f_leopold.webp",
+    "t": "1934年",
+    "cr": "Willem van de Poll",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Koning_Leopold_III_en_koningin_Astrid_kijken_een_Zweeds_tijdschrift_in_op_de_ac,_Bestanddeelnr_190-0631.jpg"
+   }
+  },
+  {
+   "id": "gamelin",
+   "side": "P",
+   "n": "モーリス・ガムラン",
+   "post": "連合軍総司令官（5月19日まで）",
+   "units": [
+    "A01",
+    "A02",
+    "A03",
+    "A14",
+    "A11"
+   ],
+   "fx": "在任中は、命令の遅れが起きやすい",
+   "x": "司令部に無線がなく、命令は伝令と電話に頼った。予備の第7軍を北へ送ったため、スダンの後ろに予備が残らなかった。",
+   "ph": {
+    "src": "img/f_gamelin.webp",
+    "t": "1939〜40年ごろ",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Maurice_Gamelin.jpg"
+   }
+  },
+  {
+   "id": "weygand",
+   "side": "P",
+   "n": "マキシム・ヴェイガン",
+   "post": "連合軍総司令官（5月19日から）",
+   "units": [],
+   "fx": "アブヴィル・アミアン・コンピエーニュの防御 +12%。6月5日からは +25%",
+   "x": "ソンム川とエーヌ川に、村や森を拠点とする縦深の守りを敷いた。",
+   "ph": {
+    "src": "img/f_weygand.webp",
+    "t": "1920〜30年代",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Weygand.jpg"
+   }
+  }
+ ],
+ "gear": [
+  {
+   "id": "pz1",
+   "side": "G",
+   "n": "I号戦車",
+   "v": [
+    15,
+    15,
+    55
+   ],
+   "x": "機銃だけの軽戦車。1940年にも数多く残っていた。",
+   "ph": {
+    "src": "img/pz1.webp",
+    "t": "1939年9月、ポーランドを進むI号戦車と歩兵",
+    "cr": "Bundesarchiv / Wagner",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-012-0035-11A,_Polen,_Panzer_I_und_Infanterie.jpg"
+   }
+  },
+  {
+   "id": "pz2",
+   "side": "G",
+   "n": "II号戦車",
+   "v": [
+    30,
+    35,
+    60
+   ],
+   "x": "20mm機関砲の軽戦車。数の上では装甲師団の主力。",
+   "ph": {
+    "src": "img/pz2.webp",
+    "t": "1939年9月、ブルダ川のほとり。I号・II号戦車と装甲車が並ぶ",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1976-071-36,_Polen,_an_der_Brahe,_deutsche_Panzer.jpg"
+   }
+  },
+  {
+   "id": "pz3",
+   "side": "G",
+   "n": "III号戦車 E・F型",
+   "v": [
+    45,
+    45,
+    70
+   ],
+   "x": "37mm砲。全車に無線があり、砲塔に3人入る。撃つ人と指揮する人が分かれ、動きながら連携できた。",
+   "ph": {
+    "src": "img/pz3.webp",
+    "t": "1939年9月、ポーランドのIII号戦車",
+    "cr": "Bundesarchiv / Rascheit",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-318-0083-30,_Polen,_Panzer_III_mit_Panzersoldaten.jpg"
+   }
+  },
+  {
+   "id": "pz4",
+   "side": "G",
+   "n": "IV号戦車（短砲身）",
+   "v": [
+    55,
+    45,
+    70
+   ],
+   "x": "短い75mm砲で、陣地をたたく役。",
+   "ph": {
+    "src": "img/pz4.webp",
+    "t": "1940年5月、フランスの短砲身型。1939年の写真ではない",
+    "cr": "Bundesarchiv / Erhardt Eckert",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-055-1599-31,_Frankreichfeldzug,_Panzer_IV.jpg"
+   }
+  },
+  {
+   "id": "t38",
+   "side": "G",
+   "n": "38(t)戦車",
+   "v": [
+    45,
+    35,
+    65
+   ],
+   "x": "占領したチェコスロヴァキアの工場で作られた。第6・第7装甲師団の主力（第6は35(t)も使った）。",
+   "ph": {
+    "src": "img/f_t38.webp",
+    "t": "1940年6月、フランス",
+    "cr": "Bundesarchiv / Erich Borchert",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-769-0229-26,_Frankreich,_Panzersoldat,_Panzer_38(t).jpg"
+   }
+  },
+  {
+   "id": "sdkfz",
+   "side": "G",
+   "n": "Sd.Kfz.251",
+   "v": [
+    20,
+    20,
+    65
+   ],
+   "x": "歩兵が戦車について行くための半装軌車。まだ少なかった。",
+   "ph": {
+    "src": "img/sdkfz.webp",
+    "t": "1940年、ベルリン。1939年の写真ではない",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-801-0664-37,_Berlin,_Unter_den_Linden,_Sch%C3%BCtzenpanzer.jpg"
+   }
+  },
+  {
+   "id": "flak88",
+   "side": "G",
+   "n": "88mm高射砲",
+   "v": [
+    92,
+    5,
+    25
+   ],
+   "x": "B1 bisとマチルダを貫通できる、数少ない砲。砲兵と一緒に攻めると働く。"
+  },
+  {
+   "id": "lefh",
+   "side": "G",
+   "n": "10.5cm leFH 18",
+   "v": [
+    70,
+    5,
+    30
+   ],
+   "x": "師団砲兵の主力。渡河や要塞の攻撃を助ける。",
+   "ph": {
+    "src": "img/lefh.webp",
+    "t": "1940年、フランスのリール付近。1939年の写真ではない",
+    "cr": "不明（J. M. Redding文書）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:German_howitzer_in_action_near_Lille,_France,_5_June_1940_(63-557).jpg"
+   }
+  },
+  {
+   "id": "pak36",
+   "side": "G",
+   "n": "3.7cm Pak 36",
+   "v": [
+    40,
+    5,
+    45
+   ],
+   "x": "標準の対戦車砲。仏英の重戦車の装甲には、ほとんど通じなかった。",
+   "ph": {
+    "src": "img/mgpak.webp",
+    "t": "1939年9月26日、ワルシャワ近郊ヴウォヒを撃つ3.7cm砲",
+    "cr": "不明（J. M. Redding文書）",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:German_3.7_cm_PaK_at_W%C5%82ochy,_Poland,_26_September_1939_(63-586).jpg"
+   }
+  },
+  {
+   "id": "ju87",
+   "side": "G",
+   "n": "Ju 87",
+   "v": [
+    85,
+    20,
+    60
+   ],
+   "x": "「航空阻止」の元になった急降下爆撃機。スダンでは、守備側の砲兵を沈黙させた。",
+   "ph": {
+    "src": "img/f_ju87.webp",
+    "t": "1943年の撮影",
+    "cr": "Bundesarchiv / Richard Opitz",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-646-5188-17,_Flugzeuge_Junkers_Ju_87.jpg"
+   }
+  },
+  {
+   "id": "b1",
+   "side": "P",
+   "n": "シャールB1 bis",
+   "v": [
+    75,
+    85,
+    35
+   ],
+   "x": "47mm砲と75mm砲、60mmの装甲。単体では独戦車を上回る。砲塔は1人用で、燃料の消費も激しい。",
+   "ph": {
+    "src": "img/f_b1.webp",
+    "t": "1940年6月、オービニー＝シュル＝ネール",
+    "cr": "André Lecolinet",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Juin_1940,_Aubigny-sur-N%C3%A8re,_Char_B1_bis.jpg"
+   }
+  },
+  {
+   "id": "s35",
+   "side": "P",
+   "n": "ソミュアS35",
+   "v": [
+    65,
+    65,
+    55
+   ],
+   "x": "装甲・火力・速さがそろった戦車。1人砲塔と無線の不足が弱点だった。",
+   "ph": {
+    "src": "img/f_s35.webp",
+    "t": "1940年5〜6月、放棄された車両",
+    "cr": "撮影者不明 / Liberas",
+    "lic": "制限なし（所蔵館の表示）",
+    "url": "https://commons.wikimedia.org/wiki/File:An_abandoned_Somua_S35_tank_of_the_French_army,_May-June_1940.jpg"
+   }
+  },
+  {
+   "id": "r35",
+   "side": "P",
+   "n": "ルノーR35",
+   "v": [
+    35,
+    60,
+    25
+   ],
+   "x": "歩兵を支える軽戦車。多くが小さな部隊に分けて置かれた。",
+   "ph": {
+    "src": "img/f_r35.webp",
+    "t": "1940年6月、スイスに入った部隊の車両",
+    "cr": "Armeefilmdienst",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Internement_du_45e_corps_d%27arm%C3%A9e_27_-_Renault_R35_16e_BCC.png"
+   }
+  },
+  {
+   "id": "h39",
+   "side": "P",
+   "n": "ホチキスH39",
+   "v": [
+    40,
+    60,
+    45
+   ],
+   "x": "騎兵部隊や機甲師団の軽戦車。",
+   "ph": {
+    "src": "img/f_h39.webp",
+    "t": "ソミュール戦車博物館の展示車",
+    "cr": "Shonagon",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hotchkiss_H-39_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg"
+   }
+  },
+  {
+   "id": "amd",
+   "side": "P",
+   "n": "AMDパナール178",
+   "v": [
+    35,
+    25,
+    80
+   ],
+   "x": "速い偵察用の装甲車。",
+   "ph": {
+    "src": "img/f_amd.webp",
+    "t": "1940年5月、ドゥジ",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Automitrailleuse_Panhard_178_Douzies.jpg"
+   }
+  },
+  {
+   "id": "fa75f",
+   "side": "P",
+   "n": "75mm野砲 Mle1897",
+   "v": [
+    60,
+    5,
+    25
+   ],
+   "x": "第一次大戦以来の速射砲。戦車を直接撃つこともあった。（写真はポーランド軍の同系砲）",
+   "ph": {
+    "src": "img/fa75.webp",
+    "t": "ワルシャワの軍事博物館の展示品（2006年）",
+    "cr": "Halibutt",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:MWP_wz_1897_Schneider_75_mm_gun.JPG"
+   }
+  },
+  {
+   "id": "at47",
+   "side": "P",
+   "n": "47mm対戦車砲",
+   "v": [
+    60,
+    5,
+    40
+   ],
+   "x": "独戦車のどれでも貫通できたが、まだ数が足りなかった。",
+   "ph": {
+    "src": "img/f_at47.webp",
+    "t": "ベオグラード軍事博物館の展示品",
+    "cr": "Srđan Popović",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:CANNONE_DE_47mm_ANTICHAR_SA_Mle_1937_kalemegdan.jpg"
+   }
+  },
+  {
+   "id": "matilda",
+   "side": "P",
+   "n": "マチルダII",
+   "v": [
+    50,
+    95,
+    30
+   ],
+   "x": "装甲は最大78mm。フランスにあったのは23両だけで、アラスの反撃で独軍を慌てさせた。",
+   "ph": {
+    "src": "img/f_matilda.webp",
+    "t": "1940年7月、イギリスでの演習",
+    "cr": "Taylor (Mr), War Office official photographer",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Matilda_II_tank_UK_July_1940_IWM_H_2622.jpg"
+   }
+  },
+  {
+   "id": "a13",
+   "side": "P",
+   "n": "A13巡航戦車",
+   "v": [
+    50,
+    40,
+    70
+   ],
+   "x": "速いが装甲は薄い。",
+   "ph": {
+    "src": "img/f_a13.webp",
+    "t": "1940年7月、イギリス（巡航戦車Mk IV＝A13系）",
+    "cr": "Malindine E G (Lt), War Office official photographer",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Cruiser_Mk_IV_tanks_of_5th_Royal_Tank_Regiment,_1st_Armoured_Division,_driving_through_a_Surrey_village,_July_1940._H2491.jpg"
+   }
+  },
+  {
+   "id": "p2",
+   "side": "P",
+   "n": "2ポンド砲",
+   "v": [
+    50,
+    5,
+    45
+   ],
+   "x": "装甲には有効。ただし榴弾がなく、歩兵や砲への攻撃は苦手。",
+   "ph": {
+    "src": "img/f_p2.webp",
+    "t": "イギリス軍の2ポンド砲（撮影時期不明）",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:2-pounder_gun.jpg"
+   }
+  }
+ ],
+ "sites": [
+  {
+   "id": "R02",
+   "k": "port",
+   "n": "ロッテルダム港",
+   "fx": "オランダの要。占領するとベルギーの北へ出られる",
+   "x": "5月14日、降伏の交渉中に独軍機が市街を爆撃し、約850人の市民が亡くなった。このゲームでは、爆撃を選択肢にしていない。",
+   "ph": {
+    "src": "img/f_R02.webp",
+    "t": "爆撃後のロッテルダム（1940年）",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Rotterdam,_Laurenskerk,_na_bombardement_van_mei_1940.jpg"
+   }
+  },
+  {
+   "id": "R03",
+   "k": "port",
+   "n": "アントワープ港",
+   "fx": "ベルギー降伏までは、包囲された連合軍へ海から補給が届く",
+   "x": "ベルギー最大の港。"
+  },
+  {
+   "id": "R05",
+   "k": "fort",
+   "n": "リエージュ要塞・エバン・エマール",
+   "fx": "要塞の防御 +45%。無力化すると +12%",
+   "x": "アルベール運河の橋を見下ろす要塞。5月10日、グライダーで屋上に降りた少数の兵に砲を壊された。",
+   "ph": {
+    "src": "img/f_R05.webp",
+    "t": "エバン・エマール要塞の入口（2024年）",
+    "cr": "Paul Hermans",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fort_Eben-Emael_Blok_I_7-06-2024_15-07-54.jpg"
+   }
+  },
+  {
+   "id": "R07",
+   "k": "fort",
+   "n": "ナミュール要塞",
+   "fx": "防御 +6%",
+   "x": "ムーズ川とサンブル川の合流点を守る要塞群。"
+  },
+  {
+   "id": "R11",
+   "k": "bridge",
+   "n": "スダンの橋",
+   "fx": "取ると、西へ補給が通る。守りは未完成で、防御 −18%",
+   "x": "5月13日、激しい爆撃の後に独軍が渡河した。守っていたのは、装備も訓練も足りない予備役中心の師団だった。",
+   "ph": {
+    "src": "img/f_R11.webp",
+    "t": "1940年5月14日、スダン近郊フロワンの浮橋",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1978-062-24,_Floing,_Pontonbr%C3%BCcke_%C3%BCber_die_Maas.jpg"
+   }
+  },
+  {
+   "id": "R13",
+   "k": "port",
+   "n": "ダンケルク港",
+   "fx": "5月26日から、包囲された師団が1ターンに約1個ずつ脱出できる",
+   "x": "「ダイナモ作戦」で約34万人が海を渡った。装備はほとんど残された。",
+   "ph": {
+    "src": "img/f_R13.webp",
+    "t": "脱出を待つ兵士（1940年5月）",
+    "cr": "撮影者不明",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Dunkirk_26-29_May_1940_NYP68075.jpg"
+   }
+  },
+  {
+   "id": "R14",
+   "k": "port",
+   "n": "カレー・ブローニュ港",
+   "fx": "連合軍が持つ間、ダンケルクからの脱出が3割速い。連合軍の操作では、ここからも2ターンに1個師団が脱出できる",
+   "x": "守備隊の抵抗が、独軍の到着を遅らせた。",
+   "ph": {
+    "src": "img/f_R14.webp",
+    "t": "1940年5月31日のカレー港",
+    "cr": "Bundesarchiv / 撮影者不明",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1971-042-88,_Calais,_Hafenanlagen.jpg"
+   }
+  },
+  {
+   "id": "R18",
+   "k": "rail",
+   "n": "ランスの鉄道",
+   "fx": "補給の中継",
+   "x": "独軍が南東へ回り込むときの要所。"
+  },
+  {
+   "id": "R19",
+   "k": "rail",
+   "n": "コンピエーニュ",
+   "fx": "補給の要所。ヴェイガン線の一角",
+   "x": "6月22日、近くの森で休戦協定が結ばれた。",
+   "ph": {
+    "src": "img/f_R19.webp",
+    "t": "1940年6月、休戦に使われた客車",
+    "cr": "Hans Riemann (1920-2006)",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Waggon_von_Compi%C3%A8gne_1940.jpg"
+   }
+  },
+  {
+   "id": "R20",
+   "k": "rail",
+   "n": "パリ",
+   "fx": "連合軍の主な補給源。防御 +55%。周りを失うと、無防備都市を宣言することがある",
+   "x": "6月14日、独軍が戦わずに入城した。数百万人の市民が、すでに南へ逃れていた。",
+   "ph": {
+    "src": "img/f_R20.webp",
+    "t": "パリに入ったドイツ軍（1940年6月14日）",
+    "cr": "Bundesarchiv / Gutjahr",
+    "lic": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-126-0347-09A,_Paris,_Deutsche_Truppen_am_Arc_de_Triomphe.jpg"
+   }
+  },
+  {
+   "id": "R21",
+   "k": "fort",
+   "n": "マジノ線要塞群（北部）",
+   "fx": "正面からの攻撃には防御 +230%。スダンやランスから回り込むと +45%",
+   "x": "要塞は最後までほとんど破られなかった。独軍は北を抜け、背後へ回った。"
+  },
+  {
+   "id": "R22",
+   "k": "fort",
+   "n": "マジノ線要塞群（中部）",
+   "fx": "正面からの攻撃には防御 +230%。スダンやランスから回り込むと +45%",
+   "x": "要塞は最後までほとんど破られなかった。独軍は北を抜け、背後へ回った。",
+   "ph": {
+    "src": "img/f_R22.webp",
+    "t": "1944年の撮影",
+    "cr": "U.S. Signal Corps",
+    "lic": "パブリックドメイン",
+    "url": "https://commons.wikimedia.org/wiki/File:Maginot_Line_1944.jpg"
+   }
+  },
+  {
+   "id": "R23",
+   "k": "fort",
+   "n": "マジノ線要塞群（南部）",
+   "fx": "正面からの攻撃には防御 +230%。スダンやランスから回り込むと +45%",
+   "x": "要塞は最後までほとんど破られなかった。独軍は北を抜け、背後へ回った。",
+   "ph": {
+    "src": "img/f_R23.webp",
+    "t": "アルザスのシェーネンブール要塞（2015年）",
+    "cr": "Zairon",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Schoenenbourg_Ouvrage_de_Schoenenbourg_2.jpg"
+   }
+  }
+ ],
+ "notes": [
+  {
+   "n": "これは侵略戦争だった",
+   "x": "ドイツは宣戦もなく、中立国のオランダ、ベルギー、ルクセンブルクへ攻め込んだ。占領の下で、ユダヤ人の迫害と移送、住民への報復が続いた。"
+  },
+  {
+   "n": "フランス軍はなぜ敗れたか",
+   "x": "兵が臆病だったからではない。戦車の数も質も互角以上だった。予備を北へ送った配置、遅い命令、足りない無線が、突破への対応を遅らせた。約6週間で、仏軍の戦死者は5万人を超えるとされる。"
+  },
+  {
+   "n": "捕虜の殺害",
+   "x": "5月末、ル・パラディとヴォルムーで、降伏した英兵がSS部隊に殺害された。6月には、多くの西アフリカ出身のフランス兵が、人種を理由に殺された。"
+  },
+  {
+   "n": "道にあふれた避難民",
+   "x": "数百万人が家を離れて南へ逃れた。道路は混み、空からの攻撃でも犠牲者が出た。"
+  },
+  {
+   "n": "点数にしないもの",
+   "x": "市民の被害と捕虜の数は、点数にも勝敗にも使わない。都市への爆撃も選べない。"
+  },
+  {
+   "n": "地図と部隊の単純化",
+   "x": "1つの札は、師団のほか、軍や旅団をまとめた場合がある。グロースドイッチュラントは連隊、第9装甲師団は第18軍歩兵群に、仏第7軍は第1軽機械化師団に含めている。"
+  }
+ ],
+ "use": {
+  "G01": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4",
+   "sdkfz"
+  ],
+  "G02": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "G03": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "G06": [
+   "pz1",
+   "pz2",
+   "pz3",
+   "pz4"
+  ],
+  "G04": [
+   "t38",
+   "pz2",
+   "pz4"
+  ],
+  "G05": [
+   "t38",
+   "pz2",
+   "pz4"
+  ],
+  "G07": [
+   "pak36",
+   "lefh"
+  ],
+  "G08": [
+   "pak36",
+   "lefh"
+  ],
+  "G09": [
+   "pak36",
+   "lefh"
+  ],
+  "G10": [
+   "pak36",
+   "lefh"
+  ],
+  "G11": [
+   "pak36",
+   "lefh"
+  ],
+  "G12": [
+   "pak36",
+   "lefh"
+  ],
+  "G13": [
+   "pak36",
+   "lefh"
+  ],
+  "G14": [
+   "lefh",
+   "flak88"
+  ],
+  "A01": [
+   "b1",
+   "h39"
+  ],
+  "A02": [
+   "b1",
+   "h39"
+  ],
+  "A03": [
+   "b1",
+   "h39"
+  ],
+  "A04": [
+   "b1",
+   "r35",
+   "s35"
+  ],
+  "A05": [
+   "s35",
+   "h39",
+   "amd"
+  ],
+  "A06": [
+   "s35",
+   "h39",
+   "amd"
+  ],
+  "A07": [
+   "s35",
+   "h39",
+   "amd"
+  ],
+  "A08": [
+   "a13",
+   "p2"
+  ],
+  "A09": [
+   "matilda",
+   "p2"
+  ],
+  "A10": [
+   "at47"
+  ],
+  "A11": [
+   "fa75f"
+  ],
+  "A12": [
+   "fa75f",
+   "at47"
+  ],
+  "A13": [
+   "fa75f",
+   "at47"
+  ],
+  "A14": [
+   "fa75f",
+   "at47"
+  ],
+  "F20": [
+   "fa75f"
+  ],
+  "F21": [
+   "at47"
+  ],
+  "F22": [
+   "at47"
+  ],
+  "F23": [
+   "at47"
+  ]
+ },
+ "events": {
+  "eben": {
+   "d": "5月10日",
+   "t": "国境の要塞",
+   "G": [
+    "運河の橋を、エバン・エマール要塞が見下ろしている。連合軍はベルギーへ前進を始めた。",
+    {
+     "glider": {
+      "n": "グライダーで要塞を襲う",
+      "good": "リエージュの要塞防御が +45% から +12% に下がる",
+      "bad": "航空阻止は増えない"
+     },
+     "save": {
+      "n": "正面から攻める",
+      "good": "航空阻止を1回多く使える",
+      "bad": "要塞の防御はそのまま"
+     }
+    }
+   ]
+  },
+  "halt": {
+   "d": "5月24日ごろ",
+   "t": "停止命令",
+   "G": [
+    "装甲部隊はダンケルクの目前にいる。だが兵は疲れ、側面も長い。",
+    {
+     "stop": {
+      "n": "止まって休ませる",
+      "good": "全装甲の組織率 +25",
+      "bad": "次のターン、装甲はダンケルクへ入れない。海への脱出が早く始まる"
+     },
+     "press": {
+      "n": "攻め続ける",
+      "good": "脱出を防げるかもしれない",
+      "bad": "全装甲の組織率 −10。回廊への反撃が2ターン +15%"
+     }
+    }
+   ]
+  },
+  "belg": {
+   "d": "5月28日",
+   "t": "ベルギー軍の降伏",
+   "G": [
+    "ベルギー軍が降伏し、連合軍の北側に間隙ができる。どちらへ追うか。",
+    {
+     "coast": {
+      "n": "海岸へ",
+      "good": "アントワープ・ブリュッセル・ダンケルクへの攻撃 +18%（3ターン）",
+      "bad": "リールの敵は残る"
+     },
+     "lille": {
+      "n": "リールへ",
+      "good": "リール・アラス・カレーへの攻撃 +18%（3ターン）",
+      "bad": "海岸の敵は逃げやすい"
+     }
+    }
+   ],
+   "P": [
+    "ベルギー軍が降伏し、北側の守りに穴があく。",
+    {
+     "gap": {
+      "n": "間隙をふさぐ",
+      "good": "ブリュッセル・リール・ダンケルクの防御 +25%（3ターン）",
+      "bad": "脱出は早まらない"
+     },
+     "port": {
+      "n": "港へ急ぐ",
+      "good": "脱出できる速さ +50%",
+      "bad": "間隙は開いたまま"
+     }
+    }
+   ]
+  },
+  "italy": {
+   "d": "6月10日",
+   "t": "イタリアの参戦",
+   "G": [
+    "イタリアがフランスに宣戦した。アルプスでの圧力をどう使うか。",
+    {
+     "tie": {
+      "n": "フランス軍を引き付ける",
+      "good": "南部で最も強い仏軍師団1個の組織率 −35。2ターン動けない",
+      "bad": "主攻の強さは変わらない"
+     },
+     "focus": {
+      "n": "主攻に集中する",
+      "good": "パリ周辺4地域への攻撃 +12%（3ターン）",
+      "bad": "仏軍は減らない"
+     }
+    }
+   ],
+   "P": [
+    "イタリアが宣戦した。アルプスの部隊を、パリの守りに回すか。",
+    {
+     "north": {
+      "n": "北へ回す",
+      "good": "6月14日の最後の攻防に間に合い、パリ方面の全師団が組織率 +30",
+      "bad": "すぐに、包囲されていない部隊の補給が15%減る"
+     },
+     "hold": {
+      "n": "アルプスを保つ",
+      "good": "補給は保たれる",
+      "bad": "パリへの増援はない"
+     }
+    }
+   ]
+  },
+  "open": {
+   "d": "6月13日ごろ",
+   "t": "パリの決断",
+   "G": [
+    "フランス側がパリを無防備都市と宣言した。守備隊は南へ退く。",
+    {
+     "enter": {
+      "n": "静かに入城する",
+      "good": "戦わずにパリへ入る",
+      "bad": "退く敵はそのまま残る"
+     },
+     "pursue": {
+      "n": "入城し、退く敵も追う",
+      "good": "退く敵の組織率 −40",
+      "bad": "追う部隊の組織率 −10"
+     }
+    }
+   ],
+   "P": [
+    "敵がパリに迫る。街で戦えば、市民に大きな被害が出る。",
+    {
+     "open": {
+      "n": "無防備都市を宣言する",
+      "good": "街と市民を戦火から遠ざけ、部隊をロワール川へ下げる",
+      "bad": "パリを失う。4個師団以上の脱出か、南北の接続がなければ敗北"
+     },
+     "hold": {
+      "n": "街で守る",
+      "good": "パリの防御 +20%",
+      "bad": "パリでの組織率の低下が3割大きい"
+     }
+    }
+   ]
+  },
+  "arden": {
+   "d": "5月10日",
+   "t": "アルデンヌの大縦隊",
+   "P": [
+    "偵察機が、森の道に長い車列を見つけた。主攻か、陽動か。史実の司令部は、主攻とは判断しなかった。",
+    {
+     "main": {
+      "n": "主攻と見て、予備を向ける",
+      "good": "第2・第3機甲師団がスダンへ動き出す",
+      "bad": "ベルギー正面の防御 −12%（3ターン）"
+     },
+     "feint": {
+      "n": "陽動と見て、ベルギーを守る",
+      "good": "ベルギー正面の防御 +12%（3ターン）",
+      "bad": "スダンの守りは薄いまま"
+     }
+    }
+   ]
+  },
+  "gaulle": {
+   "d": "5月17日ごろ",
+   "t": "第4機甲師団の使い方",
+   "P": [
+    "ド・ゴールの第4機甲師団が前線に着いた。編成は途中で、無線も足りない。",
+    {
+     "strike": {
+      "n": "すぐに反撃する",
+      "good": "この師団の攻撃 +20%（3ターン）",
+      "bad": "戦闘での組織率の低下が4割大きい"
+     },
+     "keep": {
+      "n": "温存して線を守る",
+      "good": "組織率が全回復。この師団がいる地域の防御 +18%（3ターン）",
+      "bad": "突破口をふさぐ機会を逃しやすい"
+     }
+    }
+   ]
+  },
+  "weyg": {
+   "d": "5月19日",
+   "t": "総司令官の交代",
+   "P": [
+    "ガムランに代わり、ヴェイガンが指揮をとる。防衛の考え方をいつ切り替えるか。",
+    {
+     "now": {
+      "n": "すぐに切り替える",
+      "good": "ソンム・エーヌ・ランスの防御が、最後まで +6%",
+      "bad": "次のターン、3個師団の命令が遅れる"
+     },
+     "wait": {
+      "n": "今の命令を続ける",
+      "good": "混乱が起きない",
+      "bad": "追加の防御は得られない"
+     }
+    }
+   ]
+  },
+  "ring": {
+   "d": "包囲",
+   "t": "北部の主力をどうする",
+   "P": [
+    "北部の師団が、パリの補給から切れた。海へ逃れるか、輪を破るか。",
+    {
+     "sea": {
+      "n": "ダンケルクへ下がる",
+      "good": "脱出が1ターン早く始まり、速さも +25%。歩兵は自動で港へ向かう",
+      "bad": "回廊は残り、パリの守りは薄いまま"
+     },
+     "break": {
+      "n": "内側から輪を破る",
+      "good": "回廊への攻撃 +25%（3ターン）。歩兵も反撃に加わる",
+      "bad": "失敗すると、港へ下がる時間を失う"
+     }
+    }
+   ]
+  },
+  "order": {
+   "d": "ダンケルク",
+   "t": "だれから船に乗せるか",
+   "P": [
+    "船の数は限られている。助かるのは人員だけで、重装備は浜に残す。",
+    {
+     "bef": {
+      "n": "イギリス軍から",
+      "good": "ゴートの準備が生き、脱出の速さ +20%",
+      "bad": "残るフランス軍の組織率 −8"
+     },
+     "french": {
+      "n": "フランス軍から",
+      "good": "フランス軍の組織率 +12",
+      "bad": "脱出は速くならない"
+     },
+     "rear": {
+      "n": "後衛を残す",
+      "good": "ダンケルク・カレー・リールの防御 +30%",
+      "bad": "いちばん守りの強い師団が、最後まで港に残る"
+     }
+    }
+   ]
+  }
+ }
+}
