@@ -139,7 +139,7 @@
       const hits = [], add = (r, A, min, v, why) => { if (A.length) { const f = forecast(A, r); if (!f.empty && f.ratio >= min) hits.push({ r, A, why, v: v + f.ratio }); } };
       for (const r of ids) if (at(r, 'G').length && !R[r].home) {
         const near = R[r].adj.flatMap(a => at(a, 'P')), inn = near.filter(u => u.cut && ready(u, 25)), out = near.filter(u => !u.cut && ready(u, 45) && post(u)).slice(0, 3);
-        if (inn.length && out.length) add(r, [...out, ...inn], LV.relief, 1.5, 'relief'); else if (inn.length > 1) add(r, inn, LV.relief + .15, 1, 'relief');
+        if (inn.length && out.length) add(r, [...out, ...inn], LV.relief, 1.5, 'relief'); else if (inn.length > 1 || inn.length && !K.goal) add(r, inn, K.goal ? LV.relief + .15 : LV.relief - .3, 1, 'relief'); // シナリオでは、外に味方がいなくても弱い所へ自力で出ようとする
         // 3. 味方と離れて突出した部隊へ、集まって反撃する
         const g = at(r, 'G'), side = R[r].adj.filter(a => S.ctl[a] === 'G').length / R[r].adj.length; if (S.day >= 2 && out.length > 1 && (side <= .5 || g.some(u => u.sup < K.supply.low))) add(r, out, LV.counter, g.every(u => u.type === 'arm') ? .5 : 0, 'counter');
       }
