@@ -22,7 +22,7 @@
     const note = (k, s, w = [], i, sub) => { const c = E().c[k] ??= {}, d = Math.floor(yr() / 10) * 10; c[d] = (c[d] || 0) + 1; if (sub) { const q = E().sc ??= {}, z = q[sub] ??= {}; z[d] = (z[d] || 0) + 1; } if (s) { G.log(s, 'era', w.filter(Boolean)); G.news(s, 'dip', i); } };
     const live = t => G.alive(t) && !N(t).capd, tie = t => S.me && G.alive(S.me) && t !== S.me && (N(t).fac && N(t).fac === N(S.me).fac || N(t).sub === S.me || N(S.me).sub === t || near(G, S.me).includes(t)), total = () => G.tags().reduce((s, t) => s + G.ind(t), 0) || 1;
     // 自国にかかわる出来事は選択肢を出す。「おまかせ」なら自動で選ぶ
-    const ANS = {}, card = (e, a, t, x, o, auto = 0) => { if (!S.me || !G.alive(S.me)) return; if (N(S.me).autoE) { ANS[e](a, auto); G.news(`${t}：おまかせで「${o[auto][0]}」`, 'dip'); return; } if (S.ask.some(q => q.k === 'era' && q.e === e)) return; G.ask({ k: 'era', e, a, t, x, o }); };
+    const ANS = {}, card = (e, a, t, x, o, auto = 0) => { if (!S.me || !G.alive(S.me)) return; if (N(S.me).autoE) { ANS[e](a, auto); G.news(`${t}：おまかせで「${o[auto][0]}」`, 'dip'); return; } if (S.ask.some(q => q.k === 'era' && q.e === e)) return; G.ask({ k: 'era', e, a, t, x, o, u: auto }); };
     const ax = G.answerX; G.answerX = (q, k) => { if (q.k !== 'era') return ax?.(q, k); ANS[q.e]?.(q.a, Math.min(k, q.o.length - 1)); G.dirty(); if (q.e !== 'race') G.log(`${q.t}：「${(q.o[k] || q.o[0])[0]}」を選択`, 'pol', [S.me]); };
     const pay = (n, c) => { n.pp -= c; };
 

@@ -235,6 +235,7 @@
       if ((S.chances || 0) < PP.chances && S.day >= 2 && S.day >= (S.nextChance || 0)) { const f = flank(); if (f) { S.chances = (S.chances || 0) + 1; S.nextChance = S.day + 4; say(`${f.name}の側面が空いた。${R[f.r].label}へ反撃できる`, { k: 'chance', r: f.r, n: f.n, ratio: f.f.ratio }); } }
     }
     function judgeP() {
+      if (K.goal) return K.goal(S);
       const cap = S.ctl[CAP] === 'P', ex = S.ctl[EXIT] === 'P', left = S.u.some(u => u.side === 'P'); if (!cap && S.capLost == null) { S.capLost = S.day; say('ワルシャワが陥落した', { k: 'fall' }); }
       if (!S.secured && S.st.escaped >= PP.escapeNeed) { S.secured = 'escape'; say(`${S.st.escaped}個師団が脱出し、勝利が確定した`, { k: 'secured' }); } if (!S.secured && S.day === K.winDay && cap && ex) { S.secured = 'hold'; say('ワルシャワと橋頭堡を保ち、勝利が確定した', { k: 'secured' }); }
       const great = S.day >= K.maxDays && cap && alive() * 2 >= tot.P, lost = !cap && (dead() * 2 > tot.P || !ex), end = S.day >= K.maxDays || lost || !left; if (!end) return; const g = great ? '大勝利' : S.secured ? '勝利' : lost || !left ? '敗北' : '持久';
@@ -306,6 +307,7 @@
     function sweep() { for (const u of S.u) if (u.hp <= 0) { if (u.side === 'P') { if (!u.fort) S.st.killed++; say(`${u.name}を${u.cut ? '包囲殲滅' : '撃破'}`, { k: 'kill', r: u.at }); } else { S.st.lost++; say(`${u.name}を失った`, { k: 'lost', r: u.at }); } } S.u = S.u.filter(u => u.hp > 0); }
     const kills = () => S.st.killed + S.st.surrendered;
     function judge() {
+      if (K.goal) return K.goal(S);
       const w = kills() >= great && S.day <= K.greatDay ? ['win', 'kill', '大勝利'] : S.ctl[CAP] === 'G' ? ['win', 'capital'] : kills() >= need ? ['win', 'kill'] : S.st.lost >= K.maxOwnLosses ? ['lose', 'loss', '敗北'] : S.day >= K.maxDays ? ['lose', 'time', '敗北'] : null;
       if (w) S.over = { r: w[0], by: w[1], grade: w[2] || (S.day <= K.winDay ? '勝利' : '辛勝'), why: reason(w) };
     }

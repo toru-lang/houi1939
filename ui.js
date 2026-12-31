@@ -1,11 +1,11 @@
 // 画面と操作だけを担当。計算は engine.js、数値と地図は data/ にある
 (async () => {
   const $ = s => document.querySelector(s), J = f => fetch('data/' + f).then(r => r.json()); let MAP, UNITS, RULES, PREP, POLP, CAST, DATA;
-  let CD; try { CD = await J('campaign.json'); const L = await Promise.all(['', '-fr', '-ru'].flatMap(x => [`map${x}.json`, `units${x}.json`, `rules${x}.json`, `prep${x}.json`, x === '-ru' ? 'prep-ru-su.json' : x ? 'prep-fr-al.json' : 'prep-pol.json', `cast${x}.json`]).map(J)); DATA = { pl: L.slice(0, 6), fr: L.slice(6, 12), ru: L.slice(12) }; [MAP, UNITS, RULES, PREP, POLP, CAST] = DATA.pl; } catch (e) { $('#info').textContent = 'データを読み込めませんでした。通信を確かめて、ページを開き直してください。'; return; }
+  let CD, DAYL; try { CD = await J('campaign.json'); DAYL = await J('daily.json'); const L = await Promise.all(['', '-fr', '-ru'].flatMap(x => [`map${x}.json`, `units${x}.json`, `rules${x}.json`, `prep${x}.json`, x === '-ru' ? 'prep-ru-su.json' : x ? 'prep-fr-al.json' : 'prep-pol.json', `cast${x}.json`]).map(J)); DATA = { pl: L.slice(0, 6), fr: L.slice(6, 12), ru: L.slice(12) }; [MAP, UNITS, RULES, PREP, POLP, CAST] = DATA.pl; } catch (e) { $('#info').textContent = 'データを読み込めませんでした。通信を確かめて、ページを開き直してください。'; return; }
   let V = { x: 0, y: 0, z: 1 }, zoomed = '', busy = false, G, S, speed = 0, timer = 0, sel = new Set(), from = null, dest = null, look = null, carry = null, notes = [], fresh = [], last = null;
   const W = MAP.width, H = MAP.height, svg = $('#map'), own = r => G.at(r, me).filter(u => !u.fort), foes = r => G.at(r, pol() ? 'G' : 'P'), name = r => G.R[r].label, full = r => G.R[r].name, land = r => G.R[r].terrain.map(k => T[k].n).join('・'), date = d => { const x = new Date(+day0 + (RULES.turnDays ? d ? d * RULES.turnDays - 1 : 0 : d) * 864e5); return `${x.getUTCMonth() + 1}月${x.getUTCDate()}日`; };
-  let T, CAP0, day0, TH = 'pl'; const fr = () => TH === 'fr', ru = () => TH === 'ru', xt = () => TH !== 'pl', basics = () => { T = RULES.terrain; CAP0 = MAP.regions.find(r => r.role === 'cap').id; day0 = new Date(RULES.start + 'T00:00:00Z'); }; basics();
-  let me = 'G', risk = [], shown = null; const pol = () => me === 'P', hand = u => pol() ? G.mobile(u) : u.type === 'arm', riskOf = id => risk.find(d => d.id === id);
+  let T, CAP0, day0, TH = 'pl'; const fr = () => TH === 'fr', ru = () => TH === 'ru', xt = () => fr() || ru(), basics = () => { T = RULES.terrain; CAP0 = MAP.regions.find(r => r.role === 'cap').id; day0 = new Date(RULES.start + 'T00:00:00Z'); }; basics();
+  let dq = null, me = 'G', risk = [], shown = null; const pol = () => me === 'P', hand = u => pol() ? G.mobile(u) : u.type === 'arm', riskOf = id => risk.find(d => d.id === id);
   let airT = null;
   const FXK = window.FXKIT, { sfx, buzz } = FXK, person = id => CAST.people.find(p => p.id === id), gear = id => CAST.gear.find(g => g.id === id), siteOf = id => CAST.sites.find(x => x.id === id);
   // 演出の待ち時間。タップすれば、すぐ次へ進む
@@ -42,7 +42,7 @@
   // 引いた地図は主要な地名と師団だけ。NEAR倍まで寄せると、全地名・地形・施設・補給の札を出す。包囲・補給切れ・矢印は、どの倍率でも出す
   const NEAR = 1.5, major = r => ['cap', 'exit'].includes(r.role) || r.terrain.some(t => t === 'city' || t === 'metro') || r.id === from || r.id === dest || r.id === look;
   // 戦域の切り替え: データと地図の骨組みを差し替える
-  function theatre(k) { if (k === TH) return; TH = k; G = null; [MAP, UNITS, RULES, PREP, POLP, CAST] = DATA[k]; basics(); for (const i in nodes) delete nodes[i]; spot = {}; was = {}; tagsA = []; zoomed = ''; frame(); }
+  function theatre(k) { if (k === TH && k !== 'dy') return; TH = k; G = null; [MAP, UNITS, RULES, PREP, POLP, CAST] = DATA[k]; basics(); for (const i in nodes) delete nodes[i]; spot = {}; was = {}; tagsA = []; zoomed = ''; frame(); }
   // ---- 地名: 画面上で13px以上を保ち、部隊・札・ほかの地名を避けて置く ----
   function names() {
     if (!G) return; const vb = svg.viewBox.baseVal, b = svg.getBoundingClientRect(); if (!b.width) return; const k = vb.width / b.width, grow = Math.pow(V.z, .3), far = V.z < NEAR, tags = far ? tagsA.filter(t => t[5]) : tagsA, done = [], units = Object.values(spot);
@@ -129,7 +129,7 @@
     const uh = L.map(u => { const id = leadOf(u), p = person(id), top = person('smigly'); return `<section><h2 class="un">${u.name}<small>攻撃 ${Math.round(u.atk)}・防御 ${Math.round(u.def)}・移動 ${u.fort ? '不可' : Math.round(u.speed * 100) / 100}</small></h2>${p ? manCard(p) : ''}${top && u.side === 'P' && id !== 'smigly' ? `<p class="k">最高司令官 ${top.n}：${top.fx}</p>` : ''}${(CAST.use[u.id] || []).map(g => gearCard(gear(g))).join('')}</section>`; }).join('');
     sheet(name(r), `<p class="k">${full(r)}　${land(r)}</p>${x ? siteCard(x) : ''}${uh || (x ? '' : '<p>部隊も主要な施設もない地域。</p>')}`);
   }
-  function openBook(tab = 0, th = TH) {
+  function openBook(tab = 0, th = dq ? dq.th : TH) {
     if (th !== TH) { if (!busy) setSpeed(0); const old = [TH, CAST, busy]; TH = th; CAST = DATA[th][5]; busy = true; try { return openBook(tab); } finally { [TH, CAST, busy] = old; bookTh = th; } }
     bookTh = TH;
     const T = ['指揮官', '兵器', '施設', '史実'], H = [() => CAST.people.map(p => manCard(p, 1)).join(''), () => CAST.gear.map(g => gearCard(g, 1)).join(''), () => CAST.sites.map(x => siteCard(x, 1)).join(''), () => CAST.notes.map(n => `<article>${photo(n.ph)}<h3>${n.n}</h3><p>${n.x}</p></article>`).join('')][tab]();
@@ -144,6 +144,7 @@
     d.querySelector('.body').onclick = e => { if (e.target.closest('[data-book]')) return openBook(); if (e.target.closest('[data-log]')) return openLog(); const tt = e.target.closest('[data-tut]'); if (tt) { const k = tt.dataset.tut, on = TUT.v[k]; TUT.set(k === 'all' ? { all: on ? 0 : 1, s: {} } : k === 'w' ? { w: on ? 0 : 1, wm: 0, y0: null } : { sc: on ? 0 : 1 }); if (k === 'sc') coachOff(); return openMenu(); } const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, v = +b.dataset.v; FXK.change(k, k === 'fx' ? v : !!v); if (k === 'sound' && v) setTimeout(() => sfx('order'), 60); if (k === 'buzz' && v) buzz(50); openMenu(); }; d.querySelector('input').oninput = e => FXK.change('bgm', +e.target.value);
   }
   function top() {
+    if (dq) return topD();
     if (ru()) return topR(); if (fr()) return topF(); if (pol()) return topP();
     const k = G.kills(), pk = S.u.filter(u => u.side === 'P' && u.cut).length, early = S.day < RULES.greatDay, late = S.day > RULES.winDay;
     $('#date').innerHTML = `${date(S.day)}<small>${early ? `${date(RULES.greatDay)}まで${G.great}個で大勝利` : late ? `期限まで${RULES.maxDays - S.day}日` : `${date(RULES.winDay)}までに決着で勝利`}</small>`; document.querySelectorAll('#spd button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === speed));
@@ -178,6 +179,7 @@
       if (!e.some(u => u.id === airT)) airT = (e.find(u => u.path.length) || e[0] || {}).id;
       h = `<h2>${name(look)}<small style="font-weight:500;color:var(--dim)">　${land(look)}</small>${f ? '　' + verdict(f) : ''}</h2>${e.length ? `${e.some(u => u.cut) ? '<p class="ringt">包囲中</p>' : ''}<div class="chips">${e.map(u => `<button class="chip foe ${u.id === airT ? 'on' : ''}" data-e="${u.id}" aria-pressed="${u.id === airT}"><strong>${u.name}</strong>${bar('組織', u.org, '#e08a63')}<span>${u.air ? '航空阻止中' : u.path.length ? `→${name(u.path[u.path.length - 1])}` : '守備'}</span></button>`).join('')}</div>` : `<p>${S.ctl[look] === me ? `味方の支配地域${c && pol() ? `。<b class="warn">取られると、${c.n}個師団の補給が切れる</b>` : ''}` : '敵の部隊はいない'}</p>`}${f ? facts(f) : ''}${c && !pol() ? `<p class="ringt">取ると ${c.n}個師団を包囲</p>` : ''}`;
       b = [['x', '閉じる']]; if (xt()) { const n = pol() ? G.fr.F.ap : S.air, used = G.fr.F.struck[me], cr = G.R[look].terrain.includes('river') && S.ctl[look] !== me; if (e.length || cr) b.push(['air2', used ? '航空阻止<br>このターンは済' : `航空阻止<br>残り${n}`, '', !n || used]); } else if (e.length && !pol()) b.push(['air', `航空阻止<br>残り${S.air}`, '', !S.air || !e.some(u => u.id === airT && !u.air)]); if (f) b.push(['all', `${A.length}個師団で${pol() ? '反撃' : '総攻撃'}`, 'go']);
+    } else if (dq) { [h, b] = panelD(cl);
     } else if (xt()) { [h, b] = ru() ? panelR(cl) : panelF(cl);
     } else if (pol()) {
       const n = idle(), D = risk.filter(d => d.v >= 2), d = D[0]; h = d ? `<h2><span class="warn">危険 ${D.length}個師団</span>　${name(S.u.find(u => u.id === d.id).at)}</h2><p><b>${S.u.find(u => u.id === d.id).name}</b>：${d.why}</p><p>白い点線が退却路。退けば土地は失うが、部隊と補給は残る。</p>` : `<h2>退くか、叩くかを選ぶ</h2><p>歩兵は自動で前線を保つ。「×分断」を取られると、その数の師団が孤立する。</p>`;
@@ -202,7 +204,7 @@
     else if (k === 'air2') return airCard(look); else if (k === 'push') { G.fr.push('G01'); }
     else if (k === 'air') { if (G.airStrike(airT)) notes = [{ t: `${S.u.find(u => u.id === airT).name}の移動と補給を妨害`, c: 'good' }]; }
     else if (k === 'all') { G.assault(look, me).forEach(u => G.order(u.id, look, true)); G.S.u.filter(u => u.side === me && u.path.length > 1 && u.path[u.path.length - 1] === look && G.R[u.at].adj.includes(look)).forEach(u => { u.path = [look]; }); clear(); }
-    else if (k === 'next') { const n = idle(); if (n.length) { const at = [...new Set(n.map(u => u.at))], i = at.indexOf(last); last = at[(i + 1) % at.length]; clear(); pick(last); } } else if (k === 'run') return setSpeed(1);
+    else if (k === 'next') { const n = idle(); if (n.length) { const at = [...new Set(n.map(u => u.at))], i = at.indexOf(last); last = at[(i + 1) % at.length]; clear(); pick(last); } } else if (k === 'aim') { clear(); look = dq.tgt; lookAt(look); } else if (k === 'run') return setSpeed(1);
     draw();
   });
   function setSpeed(v) { if (busy) return; speed = S.over ? 0 : v; clearTimeout(timer); if (speed) timer = setTimeout(tick, 500); draw(); }
@@ -246,6 +248,8 @@
     shut(draw); if (P) coach('ring');
   }
   // ---- キャンペーンの保存。途中の1本と、終えた歴史を12本まで ----
+  const KEYDY = 'houi1939-daily'; let DR = { d: {} }; try { const v = JSON.parse(localStorage.getItem(KEYDY)); if (v && v.d) DR = v; } catch { }
+  const DT = () => window.DAILY.today(), dayOf = n => window.DAILY.gen(window.DAILY.of(n, DAYL), DATA), THN = { pl: 'ポーランドの地図', fr: '低地諸国と北フランスの地図', ru: '東部戦線の地図' };
   const KEYC = 'houi1939-campaign', CP = window.CAMPAIGN; let camp = null, store = { cur: null, past: [] }; try { const v = JSON.parse(localStorage.getItem(KEYC)); if (v && Array.isArray(v.past)) store = v; } catch { }
   let praise = null, pick0 = { alloc: { ...PREP.start }, doc: 'mobile', axis: 'center' };
   // 前回と自己ベストは、この端末の中だけに残す
@@ -262,6 +266,7 @@
   const KEYP = 'houi1939-record-pol'; let recP = {}; try { recP = JSON.parse(localStorage.getItem(KEYP)) || {}; } catch { }
   const recap = (P, c, A) => `${Object.keys(A).map(k => `${A[k].n} ${c.alloc[k]}`).join('　')}`;
   function endP() {
+    if (dq) return endD();
     FXK.bgm('end');
     const o = S.over, s = S.st, win = o.r === 'win', live = G.alive(), old = recP.last, best = recP.best || {}, now = { grade: o.grade, live, esc: s.escaped, day: S.day }, nb = { live: Math.max(best.live || 0, live), esc: Math.max(best.esc || 0, s.escaped) }, fall = S.capLost; if (!camp) { recP = { last: now, best: nb }; try { localStorage.setItem(KEYP, JSON.stringify(recP)); } catch { } }
     // 史実: ワルシャワは9月28日に降伏(開戦から27日)。ルーマニアなどへ約10万人規模が脱出
@@ -288,6 +293,7 @@
     card(`<p class="st">ポーランド軍</p><h1>目標は、生存と脱出</h1><p>征服ではない。弱い側で攻勢をしのぎ、包囲を避けて部隊を残す。</p><p class="mine"><b>勝利</b>　次のどちらか<br>・${POLP.escapeNeed}個師団以上が、南東の脱出口から国外へ出る<br>・${date(RULES.winDay)}に、ワルシャワ★と脱出口の両方を保つ</p><p class="mine"><b>大勝利</b>　35日目までワルシャワを保ち、半数以上の師団が生存</p><p class="mine"><b>敗北</b>　ワルシャワと師団の過半数、またはワルシャワと脱出口を失う</p><p class="s">土地は捨ててよい。部隊と補給が残れば、まだ戦える。脱出は9月17日の後に始まる。</p><button>開戦前の準備へ</button><button class="sub" data-t>国を選び直す</button>`); $('#card').onclick = e => { const b = e.target.closest('button'); if (b) b.hasAttribute('data-t') ? sides() : prepareP(0); };
   }
   function end() {
+    if (dq) return endD();
     FXK.bgm('end');
     const o = S.over, s = S.st, win = o.r === 'win', t = { capital: 'ワルシャワを占領', kill: 'ポーランド軍主力を殲滅', loss: '自軍の損害が限界に達した', time: '期限内に決着できなかった' }[o.by];
     const R0 = recOf(), old = R0.last, best = R0.best || {}, now = { win, day: S.day, pockets: s.pockets, grade: o.grade }, nb = { day: win ? Math.min(best.day ?? 99, S.day) : best.day, pockets: Math.max(best.pockets || 0, s.pockets) }, A = PREP.alloc, a = chosen.alloc;
@@ -325,7 +331,7 @@
   const up = e => { if (!P.delete(e.pointerId)) return; gap = 0; if (e.type === 'pointerup' && !moved) { const t = document.elementFromPoint(e.clientX, e.clientY); tap(t && t.dataset ? t.dataset.r : null); } }; window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   svg.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : .87, e.clientX, e.clientY); }, { passive: false }); $('#menu').onclick = openMenu; $('#zoom').addEventListener('click', e => { const b = e.target.closest('button'), r = svg.getBoundingClientRect(); if (b) zoom(+b.dataset.z, r.left + r.width / 2, r.top + r.height / 2); });
   new ResizeObserver(view).observe(svg);
-  function start(dry) { $('#card').onclick = null; FXK.bgm('title'); ringDay = -1; ctl0 = null; fought = 0; el.fx.innerHTML = ''; praise = null; shown = null; const sd = (Date.now() % 2147483) + 1; if (xt()) { const pk = pX(), cm = camp && cM() ? { camp: cM() } : {}; chosen = me === 'P' ? { alloc: { ...pk.alloc }, plan: pk.plan, ...cm } : { alloc: { ...pk.alloc }, doc: pk.doc, axis: pk.axis, ...cm }; G = createGame(MAP, UNITS, RULES, sd, me === 'P' ? { ...chosen, side: 'P', data: POLP, german: PREP, lv: lvNow() } : { ...chosen, data: PREP, lv: lvNow() }, CAST); } else if (pol()) { chosen = { ...pickP, alloc: { ...pickP.alloc } }; G = createGame(MAP, UNITS, RULES, sd, { ...chosen, side: 'P', data: POLP, german: PREP }, CAST); } else { chosen = { alloc: { ...pick0.alloc }, doc: pick0.doc, axis: pick0.axis }; G = createGame(MAP, UNITS, lvRules(), sd, { ...chosen, data: PREP }, CAST); } S = G.S; for (const k in nodes) { nodes[k].remove(); delete nodes[k]; } clear(); notes = []; diary = []; fresh = []; last = null; V = { x: 0, y: 0, z: 1 }; view(); setSpeed(0); $('#hist').hidden = !camp && !diary.length; if (ru() && dry !== true) seen('PR'); if (camp && dry !== true) opening(); window.__h = { camp: () => camp, theatre: () => TH, G, tap, setSpeed, tick: () => tick(), openBook, detail, FXK, busy: () => busy }; }
+  function start(dry) { $('#card').onclick = null; FXK.bgm('title'); ringDay = -1; ctl0 = null; fought = 0; el.fx.innerHTML = ''; praise = null; shown = null; const sd = (Date.now() % 2147483) + 1; if (dq) { chosen = null; G = window.DAILY.play(dq, DATA, createGame); } else if (xt()) { const pk = pX(), cm = camp && cM() ? { camp: cM() } : {}; chosen = me === 'P' ? { alloc: { ...pk.alloc }, plan: pk.plan, ...cm } : { alloc: { ...pk.alloc }, doc: pk.doc, axis: pk.axis, ...cm }; G = createGame(MAP, UNITS, RULES, sd, me === 'P' ? { ...chosen, side: 'P', data: POLP, german: PREP, lv: lvNow() } : { ...chosen, data: PREP, lv: lvNow() }, CAST); } else if (pol()) { chosen = { ...pickP, alloc: { ...pickP.alloc } }; G = createGame(MAP, UNITS, RULES, sd, { ...chosen, side: 'P', data: POLP, german: PREP }, CAST); } else { chosen = { alloc: { ...pick0.alloc }, doc: pick0.doc, axis: pick0.axis }; G = createGame(MAP, UNITS, lvRules(), sd, { ...chosen, data: PREP }, CAST); } S = G.S; for (const k in nodes) { nodes[k].remove(); delete nodes[k]; } clear(); notes = []; diary = []; fresh = []; last = null; V = { x: 0, y: 0, z: 1 }; view(); setSpeed(0); $('#hist').hidden = !camp && !diary.length; if (ru() && dry !== true) seen('PR'); if (camp && dry !== true) opening(); window.__h = { dayGo, dayMenu, dq: () => dq, camp: () => camp, theatre: () => TH, G, tap, setSpeed, tick: () => tick(), openBook, detail, FXK, busy: () => busy }; }
 
   // ======== 1940年フランス戦役の画面 ========
   const KEYF = 'houi1939-record-fr'; let recF = {}; try { recF = JSON.parse(localStorage.getItem(KEYF)) || {}; } catch { }
@@ -547,13 +553,38 @@
     const c = camp; card(`<p class="st">キャンペーン　1939→${c.ru ? 1941 : 1940}・${CD[c.side].n}</p><h1>総合評価　${c.v.g}</h1><p>${c.v.t}</p><dl><div><dt>1939 ポーランド</dt><dd>${c.pl.grade}</dd></div><div><dt>1940 フランス</dt><dd>${c.fr.grade}</dd></div>${c.ru ? `<div><dt>1941 東部戦線</dt><dd>${c.ru.grade}</dd></div>` : ''}</dl><p class="mine">冬の選択：<b>${CD[c.side].winter[c.winter].n}</b></p><button data-new>別の歴史を始める</button><button class="sub" data-back>最初に戻る</button><h2 style="font-size:18px;margin:16px 0 0">あなたの年表</h2>${timeline(c.log)}<p class="s">この歴史は端末に保存した。「キャンペーン」からいつでも見返せる。<br>${c.ru ? '史実では、ドイツ軍はモスクワの手前で止まり、独ソ戦は1945年まで続いた。ソ連の死者は約2,700万人とされる。' : '史実では、1940年6月22日にフランスが休戦に応じた。占領と迫害、そして抵抗は、その後も続いた。'}</p>`);
     $('#card').onclick = e => { const b = e.target.closest('button'); if (!b) return; 'new' in b.dataset ? campMenu(true) : title(); };
   }
+  // ======== 今日の一局 ========
+  function dayMenu(n = DT(), more) {
+    const D = window.DAILY, q = dayOf(n), t = DT(), old = DR.d[n], done = Object.values(DR.d), row = i => { const z = dayOf(i), o = DR.d[i]; return `<button class="dyr" data-n="${i}" aria-pressed="${i === n}"><b>${D.when(i)}</b><span>${z.title}</span><em class="${o ? o.g === '失敗' ? '' : 'ok' : 'no'}">${o ? o.g : '—'}</em></button>`; }, back = more ? 60 : 7;
+    card(`<p class="st">${n === t ? '今日の一局' : '過去の局面'}　${D.when(n)}　${q.name}</p><h1>${q.title}</h1><p>${q.side === 'G' ? 'ドイツ軍' : 'ポーランド軍'}を動かす。${THN[q.th]}で、置き方は架空。</p><p class="mine"><b>成功</b>　${q.win}</p><p class="s">${q.hint}</p>${old ? `<p class="s">これまでの結果：<b>${old.g}</b>（${old.c}回挑戦）</p>` : ''}<button data-go>${old ? 'もう一度挑む' : '始める'}</button><button class="sub" data-back>最初に戻る</button><p class="mine">遊んだ日　<b>${DR.run || 0}日</b>　成功　<b>${done.filter(x => x.g !== '失敗').length}</b>　うち見事　<b>${done.filter(x => x.g === '見事').length}</b></p><p class="s">遊ばない日があっても、数は減らない。</p><h2 style="font-size:17px;margin:14px 0 4px">ほかの日の局面</h2><div class="dyl">${Array.from({ length: back }, (_, i) => t - i).filter(i => i > t - 60).map(row).join('')}</div>${more ? '' : '<button class="sub" data-more>もっと前を見る</button>'}`);
+    $('#card').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if ('go' in d) dayGo(n); else if ('back' in d) title(); else if ('more' in d) dayMenu(n, 1); else if (d.n) dayMenu(+d.n, more); };
+  }
+  function dayGo(n) {
+    coachOff(); camp = null; const q = dayOf(n), [M, U, K] = window.DAILY.setup(q, DATA), P = DATA.pl; q.day = n; DATA.dy = [M, U, K, P[3], P[4], { ...DATA[q.th][5], use: {} }]; dq = q; me = q.side; theatre('dy'); start(true); $('#card').onclick = null; $('#ov').hidden = true; if (q.tgt) lookAt(q.tgt, 1.25); draw();
+  }
+  function goalD() { // いまの達成具合
+    const q = dq, on = S.u.filter(u => q.mark.includes(u.id)); if (q.kind === 'rescue' || q.kind === 'out') return ['補給がつながった', on.filter(u => !u.cut).length, 2, `囲まれた師団 ${on.length}/3`]; if (q.kind === 'cut') return ['止めた敵', 3 - on.filter(u => !u.cut).length, 2, `${q.at} ${S.ctl[q.tgt] === 'G' ? '保持' : '喪失'}`];
+    const lost = q.units.filter(u => u.side === me).length - S.u.filter(u => u.side === me).length; if (q.kind === 'pocket') return ['失わせた敵', S.st.surrendered + S.st.killed, q.need, `味方の損失 ${lost}/3`]; if (q.kind === 'race') return [`${q.at}`, S.hold || 0, 2, `味方の損失 ${lost}/3`]; return [`${q.at}を保つ`, S.day, q.days, `味方の損失 ${lost}`];
+  }
+  function topD() {
+    const [t, v, m, x] = goalD(), left = dq.days - S.day; $('#date').innerHTML = `あと${left}日<small>${dq.title}</small>`; document.querySelectorAll('#spd button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === speed));
+    $('#goal').innerHTML = `<span>${t} <b>${Math.min(v, m)}/${m}</b></span><span id="pips" class="${me === 'P' ? 'sv' : ''}">${m <= 5 ? Array.from({ length: m }, (_, i) => `<i class="${i < v ? 'k' : ''}"></i>`).join('') : ''}</span><span>${x}</span>`; drawNotes();
+  }
+  function panelD(cl) {
+    const n = idle(), hot = cl.find(c => c.ids.some(i => dq.mark.includes(i))), h = `<h2>${dq.kind === 'cut' && hot ? `<span class="ringt">◎${name(hot.region)}</span> を取ると、攻めてくる敵の補給が切れる` : dq.hint.split('。')[0] + '。'}</h2><p>${dq.win}</p><p class="s">${me === 'G' ? '歩兵と砲兵は自動で前線を保つ。敵の矢印は翌日の動き。' : '歩兵は自動で前線を保つ。敵の矢印は次の動き。'}</p>`, b = [['next', n.length ? `${me === 'G' ? '待機中の装甲' : '動かせる予備'}を選ぶ（${n.length}）` : 'すべて行動中', n.length ? 'go' : '', !n.length]]; if (dq.tgt) b.push(['aim', '目標を見る']); if (!speed) b.push(['run', S.day ? '時間を進める' : '始める', n.length ? '' : 'go']); return [h, b];
+  }
+  function endD() {
+    FXK.bgm('end'); const q = dq, o = S.over, first = !DR.d[q.day], T = q.day === DT(); DR = window.DAILY.note(DR, q.day, G, T); try { localStorage.setItem(KEYDY, JSON.stringify(DR)); } catch { } const win = o.r === 'win';
+    card(`<p class="st">${T ? '今日の一局' : window.DAILY.when(q.day) + 'の一局'}　${q.name}</p><h1>${o.grade}</h1><p>${q.title}</p><dl><div><dt>かかった日数</dt><dd>${S.day}日 / ${q.days}日</dd></div><div><dt>包囲</dt><dd>${S.st.pockets}回</dd></div><div><dt>味方の損失</dt><dd>${o.lost}個師団</dd></div></dl><p class="why">${win ? '勝因' : '敗因'}：${o.why}</p>${win && o.grade !== '見事' ? `<p class="s">味方を1個も失わず${q.kind === 'hold' ? 'に守り切る' : '、2日以上残して成功する'}と「見事」になる。</p>` : win ? '' : `<p class="s">次の手がかり：${q.hint}</p>`}<p class="mine">遊んだ日　<b>${DR.run || 0}日</b>${first && T ? '　<b class="nb">+1</b>' : ''}　成功　<b>${Object.values(DR.d).filter(x => x.g !== '失敗').length}</b></p><button data-q="again">${win ? 'もう一度、別の手で' : 'もう一度挑む'}</button><div class="ft two"><button data-q="list" class="sub">ほかの局面</button><button data-q="side" class="sub">最初に戻る</button></div>`);
+    $('#card').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; const k = b.dataset.q; if (k === 'again') dayGo(q.day); else if (k === 'list') dayMenu(q.day === DT() ? DT() - 1 : DT()); else title(); };
+  }
   function title() {
-    camp = null; coachOff(); $('#hist').hidden = true; FXK.bgm('title');
-    card(`<h1>包囲環</h1><p>前線を破り、背後へ回り、輪を閉じる。どの戦域で戦う？</p><button class="op" data-world><strong>世界モード<em>1936→∞</em></strong><span>どの国でも選べる。外交と戦争で、世界の行方を変える。</span></button><p class="st" style="margin-top:14px">シナリオモード</p><button class="op" data-th="pl"><strong>1939 ポーランド<em>35日・1日ごと</em></strong><span>広い平原と川。攻めるドイツ軍か、生き残りを目指すポーランド軍。</span></button><button class="op" data-th="fr"><strong>1940 フランス<em>36日・2日ごと</em></strong><span>アルデンヌから海へ。連合軍主力を切り離すか、回廊を断って守り抜くか。</span></button><button class="op" data-th="ru"><strong>バルバロッサ1941<em>18ターン・約9日ごと</em></strong><span>国境からモスクワへ。伸びる補給線、泥と冬、尽きない予備。攻めるドイツ軍か、粘って押し戻すソ連軍か。</span></button><button class="op" data-camp><strong>キャンペーン<em>1939→1941</em></strong><span>${store.cur ? '途中の歴史があります。続きから遊べます。' : '戦役を続けて戦う。前の結果が、次の始まりを変える。'}</span></button><p class="s">史実を抽象化した机上演習です。どれもナチス・ドイツによる侵略で、多くの市民が犠牲になりました。</p><button class="sub" data-menu>図鑑と設定</button><button class="sub" data-carry>セーブの引っ越し</button>`); 
-    $('#card').onclick = e => { if (e.target.closest('[data-menu]')) return openMenu(); if (e.target.closest('[data-world]')) return world(e.target.closest('[data-world]')); if (e.target.closest('[data-camp]')) return campMenu(); const b = e.target.closest('[data-th]'); if (!b) return; if (b.dataset.th !== TH) { theatre(b.dataset.th); me = 'G'; start(); } sides(); };
+    if (dq) { dq = null; me = 'G'; theatre('pl'); start(true); } camp = null; coachOff(); $('#hist').hidden = true; FXK.bgm('title');
+    card(`<h1>包囲環</h1><p>前線を破り、背後へ回り、輪を閉じる。どの戦域で戦う？</p><button class="op" data-world><strong>世界モード<em>1936→∞</em></strong><span>どの国でも選べる。外交と戦争で、世界の行方を変える。</span></button><button class="op" data-day><strong>今日の一局<em>${DR.d[DT()] ? DR.d[DT()].g : '5〜10分'}</em></strong><span>${dayOf(DT()).title}</span></button><p class="st" style="margin-top:14px">シナリオモード</p><button class="op" data-th="pl"><strong>1939 ポーランド<em>35日・1日ごと</em></strong><span>広い平原と川。攻めるドイツ軍か、生き残りを目指すポーランド軍。</span></button><button class="op" data-th="fr"><strong>1940 フランス<em>36日・2日ごと</em></strong><span>アルデンヌから海へ。連合軍主力を切り離すか、回廊を断って守り抜くか。</span></button><button class="op" data-th="ru"><strong>バルバロッサ1941<em>18ターン・約9日ごと</em></strong><span>国境からモスクワへ。伸びる補給線、泥と冬、尽きない予備。攻めるドイツ軍か、粘って押し戻すソ連軍か。</span></button><button class="op" data-camp><strong>キャンペーン<em>1939→1941</em></strong><span>${store.cur ? '途中の歴史があります。続きから遊べます。' : '戦役を続けて戦う。前の結果が、次の始まりを変える。'}</span></button><p class="s">史実を抽象化した机上演習です。どれもナチス・ドイツによる侵略で、多くの市民が犠牲になりました。</p><button class="sub" data-menu>図鑑と設定</button><button class="sub" data-carry>セーブの引っ越し</button>`); 
+    $('#card').onclick = e => { if (e.target.closest('[data-menu]')) return openMenu(); if (e.target.closest('[data-world]')) return world(e.target.closest('[data-world]')); if (e.target.closest('[data-day]')) return dayMenu(); if (e.target.closest('[data-camp]')) return campMenu(); const b = e.target.closest('[data-th]'); if (!b) return; if (b.dataset.th !== TH) { theatre(b.dataset.th); me = 'G'; start(); } sides(); };
   }
   // 世界モード(world/)は、選ばれたときだけ読み込む。既存の戦域とは状態も保存先も分ける
-  const WFILES = ['nations', 'core', 'ai', 'politics', 'focus', 'economy', 'tech', 'army', 'airsea', 'occupy', 'story', 'endless', 'eras', 'saga', 'goals', 'crisis', 'voice', 'exile', 'paper', 'parley', 'council', 'letter', 'ui', 'ui2', 'ui3', 'ui4', 'ui5', 'ui6', 'ui7', 'ui8', 'ui9', 'ui10', 'ui11', 'ui12', 'ui13', 'ui14', 'ui15', 'ui16', 'ui17'];
+  const WFILES = ['nations', 'core', 'ai', 'politics', 'focus', 'economy', 'tech', 'army', 'airsea', 'occupy', 'story', 'endless', 'eras', 'saga', 'goals', 'crisis', 'voice', 'exile', 'paper', 'parley', 'council', 'letter', 'notice', 'duel', 'whatif', 'book', 'rival', 'project', 'ui', 'ui2', 'ui3', 'ui4', 'ui5', 'ui6', 'ui7', 'ui8', 'ui9', 'ui10', 'ui11', 'ui12', 'ui13', 'ui14', 'ui15', 'ui16', 'ui17', 'ui18', 'ui19', 'ui20', 'ui21', 'ui22'];
   async function world(b) { b.disabled = true; const t = b.querySelector('span'), old = t.textContent; try { if (!window.WM?.launch) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'world/ui.css'; document.head.append(l); for (const f of WFILES) { t.textContent = '読み込み中…'; await new Promise((ok, ng) => { const s = document.createElement('script'); s.src = `world/${f}.js`; s.onload = ok; s.onerror = ng; document.body.append(s); }); } } $('#app').inert = true; $('#ov').hidden = true; await window.WM.launch(() => { $('#app').inert = false; $('#ov').hidden = false; title(); }); } catch (e) { console.error(e); $('#ov').hidden = false; b.disabled = false; t.textContent = '読み込めませんでした。通信を確認して、もう一度押してください。'; return; } t.textContent = old; b.disabled = false; }
   function sides() {
     if (camp) return camp.stage === 'fr' ? brief() : camp.stage === 'ru' ? brief2() : campMenu();

@@ -13,8 +13,8 @@
     // 専用の乱数。もとの乱数の並びに触れない
     G.rn2 = () => { const b = B(); b.rs = b.rs + 0x6D2B79F5 >>> 0; let z = b.rs; z = Math.imul(z ^ z >>> 15, z | 1); z ^= z + Math.imul(z ^ z >>> 7, z | 61); return ((z ^ z >>> 14) >>> 0) / 4294967296; };
     // 選択の札。おまかせ(autoE)なら自動で選ぶ
-    const ANS = G.sgAns = {}; G.sgCard = (e, a, t, x, o, auto = 0) => { if (!S.me || !G.alive(S.me)) return; if (N(S.me).autoE) { ANS[e](a, auto); G.dirty(); G.news(`${t}：おまかせで「${o[auto][0]}」`, 'dip'); return; } if (S.ask.some(q => q.k === 'sg' && q.e === e)) return; G.ask({ k: 'sg', e, a, t, x, o }); };
-    const ax = G.answerX; G.answerX = (q, k) => { if (q.k !== 'sg') return ax?.(q, k); k = Math.min(k, q.o.length - 1); ANS[q.e]?.(q.a, k); G.dirty(); if (q.e !== 'plea') G.log(`${q.t}：「${q.o[k][0]}」を選択`, 'pol', [S.me]); };
+    const ANS = G.sgAns = {}; G.sgCard = (e, a, t, x, o, auto = 0) => { if (!S.me || !G.alive(S.me)) return; if (N(S.me).autoE) { ANS[e](a, auto); G.dirty(); G.news(`${t}：おまかせで「${o[auto][0]}」`, 'dip'); return; } if (S.ask.some(q => q.k === 'sg' && q.e === e)) return; G.ask({ k: 'sg', e, a, t, x, o, u: auto }); };
+    const ax = G.answerX; G.answerX = (q, k) => { if (q.k !== 'sg') return ax?.(q, k); k = Math.min(k, q.o.length - 1); ANS[q.e]?.(q.a, k); G.dirty(); if (q.e !== 'plea' && q.e !== 'pend') G.log(`${q.t}：「${q.o[k][0]}」を選択`, 'pol', [S.me]); };
 
     // ---- 戦いの記録 ----
     const key = u => { const g = G.gen(u); return g ? u.t + '|' + g.i : null; }, find = k => { if (!k) return null; const [t, i] = k.split('|'); return S.n[t]?.gens?.find(g => g.i === +i) || null; }, side = k => k.split('|')[0];

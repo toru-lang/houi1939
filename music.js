@@ -9,6 +9,7 @@ window.MUSIC = (() => {
     winter: { bpm: 54, root: 57, sc: MIN, ch: [0, 5, 2, 6, 0, 3, 5, 4], p: { pad: 1, bass: .5, mel: .6, drum: 0, pulse: 0 }, mel: 'bell', rest: .55 },
     tense: { bpm: 84, root: 57, sc: HAR, ch: [0, 0, 5, 4, 0, 3, 1, 4], p: { pad: .7, bass: .8, mel: .5, drum: .45, pulse: .8 }, mel: 'flute', rest: .55 },
     war: { bpm: 96, root: 60, sc: HAR, ch: [0, 5, 3, 4, 0, 6, 5, 4], p: { pad: .8, bass: 1, mel: .7, drum: 1, pulse: .7 }, mel: 'horn', rest: .35 },
+    duel: { bpm: 108, root: 62, sc: HAR, ch: [0, 3, 5, 4, 0, 1, 6, 4], p: { pad: .9, bass: 1, mel: .8, drum: 1, pulse: .9 }, mel: 'horn', rest: .25 },
     end: { bpm: 60, root: 60, sc: MAJ, ch: [3, 0, 5, 4, 3, 1, 4, 0], p: { pad: 1, bass: .6, mel: .8, drum: 0, pulse: 0 }, mel: 'pluck', rest: .3 }
   };
   const hz = m => 440 * 2 ** ((m - 69) / 12), rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647, deg = (m, d) => m.root + 12 * Math.floor(d / 7) + m.sc[((d % 7) + 7) % 7];
@@ -25,9 +26,9 @@ window.MUSIC = (() => {
   function bar(c, out, k, n, t) {
     const m = M[k], b = 60 / m.bpm, p = m.p, d = m.ch[n % 8], r = rng((n + 1) * 104729 + k.length), tr = [d, d + 2, d + 4]; if (n % 8 === 7 || k === 'winter') tr.push(d + 8);
     if (p.pad) tr.forEach((x, i) => note(c, out, hz(deg(m, x)) * (1 + (i - 1) * .0016), t, b * 3.7, .05 * p.pad, i ? 'triangle' : 'sine', b * .9, b * 1.1, 1500));
-    if (p.bass) { const f = hz(deg(m, d) - 12); (k === 'war' || k === 'tense' ? [0, 1.5, 2, 3] : [0, 2.5]).forEach((x, i) => note(c, out, f * (i === 3 ? 1.5 : 1), t + x * b, b * .7, .09 * p.bass, 'triangle', .02, .22, 700)); }
-    if (p.pulse) for (let i = 0; i < 8; i++) if (k !== 'calm' || i % 2) ring(c, out, hz(deg(m, tr[i % 3])), t + i * b / 2, .032 * p.pulse * (i % 4 ? .7 : 1), .32, k === 'war' ? 'square' : 'triangle');
-    if (p.drum) { drum(c, out, t, .3 * p.drum); if (p.drum > .4) drum(c, out, t + 2 * b, .2 * p.drum); if (k === 'war') { [1, 3].forEach(x => hit(c, out, t + x * b, .1, 2400, .13, 'bandpass')); if (n % 4 === 3) for (let i = 0; i < 6; i++) hit(c, out, t + (3 + i / 6) * b, .03 + i * .012, 2600, .08, 'bandpass'); if (n % 2) drum(c, out, t + 3.5 * b, .16); } }
+    if (p.bass) { const f = hz(deg(m, d) - 12); (k === 'war' || k === 'duel' || k === 'tense' ? [0, 1.5, 2, 3] : [0, 2.5]).forEach((x, i) => note(c, out, f * (i === 3 ? 1.5 : 1), t + x * b, b * .7, .09 * p.bass, 'triangle', .02, .22, 700)); }
+    if (p.pulse) for (let i = 0; i < 8; i++) if (k !== 'calm' || i % 2) ring(c, out, hz(deg(m, tr[i % 3])), t + i * b / 2, .032 * p.pulse * (i % 4 ? .7 : 1), .32, k === 'war' || k === 'duel' ? 'square' : 'triangle');
+    if (p.drum) { drum(c, out, t, .3 * p.drum); if (p.drum > .4) drum(c, out, t + 2 * b, .2 * p.drum); if (k === 'war' || k === 'duel') { [1, 3].forEach(x => hit(c, out, t + x * b, .1, 2400, .13, 'bandpass')); if (n % 4 === 3) for (let i = 0; i < 6; i++) hit(c, out, t + (3 + i / 6) * b, .03 + i * .012, 2600, .08, 'bandpass'); if (n % 2) drum(c, out, t + 3.5 * b, .16); } }
     if (p.mel) { const s = Math.floor(n / 8), q = n % 8, F = phrase(m, s % 97 + k.length * 31), L = F[q >> 1], o = (q % 2) * 4; if (!(s % 3 === 2 && q < 4)) for (const [x, l, g] of L) if (x >= o && x < o + 4) VOICE[m.mel](c, out, hz(deg(m, d + g + (m.root > 58 ? 0 : 7))), t + (x - o) * b, l * b, .085 * p.mel * (.85 + r() * .3)); }
     return 4 * b;
   }
