@@ -14,6 +14,7 @@
   const LV = { G: { 0: { thr: .35, prob: .4, k: 1, bag: .3, delay: 1, slow: 12, org: 55 }, 2: { thr: -.12, prob: 1.35, k: 3, bag: 1.9, delay: 0, move: { A09: 'C3', A13: 'C3' } } }, P: { 0: { min: 1.35, noise: 2.2, warn: 1 }, 1: { min: 1.02, noise: .3, org: 80 }, 2: { min: .97, noise: .2, org: 60, warn: -3, slow: 11, gdoc: 'ring', move: { A09: 'C1', A13: 'S1' } } } };
   function make(Z, prep, K) {
     const Q = K.x, M = Z.M, AL = prep.side === 'P', GP = AL ? prep.german : prep.data, axis = AL ? prep.axis || ['moscow', 'moscow', 'kiev', 'lenin'][Math.floor((Z.seed || 1) / 7) % 4] : prep.axis, X = GP.axes[axis], N = AL ? suMods(prep.data, prep) : null, L0 = (AL ? LV.P : LV.G)[prep.lv ?? 1] || {}, LM = { thr: 0, prob: 1, k: 0, bag: 1, delay: null, warn: 0, ...L0 }, _m = AL && Object.assign(M, mods(GP, { alloc: GP.start, doc: LM.gdoc || (axis === 'kiev' ? 'ring' : 'blitz'), axis })), GO = { min: LM.min ?? 1.05, noise: LM.noise ?? .3, goal: 1, ...(prep.bot || {}) }, VET = ((prep.camp && prep.camp.vet) || []);
+    const RX = K.react[AL ? 'P' : 'G'][prep.lv ?? 1];
     const F = { strikes: [], struck: {}, ap: N ? N.air : 3, rc: 0, done: {}, bonus: [], ms: {}, got: {}, q: [], n: { C: 0, S: 0, N: 0, T: 0, W: 0 }, made: 0, gear: M.gear, kat: 3, mood: ['hold', 'counter', 'back'][Math.floor((Z.seed || 1) / 13) % 3], mid: 0, alive: null, rail: 0 };
     let S, at, R, say, rnd;
     const own = r => S.ctl[r] === 'P', G = f => S.u.filter(u => u.side === 'G' && (!f || f(u))), A = f => S.u.filter(u => u.side === 'P' && (!f || f(u))), part = (L, f) => L.filter(f).length / (L.length || 1), avg = (L, f) => L.reduce((s, u) => s + f(u), 0) / (L.length || 1);
@@ -82,9 +83,9 @@
         }
         F.alive = A().map(u => u.id);
       },
-      init() { this.plan(); if (AL) this.ask(); }, plan() { if (AL) this.planG(); else this.aiS(); },
+      init() { this.plan(); if (AL) this.ask(); }, plan() { if (AL) this.planG(); else { this.aiS(); if (S.day >= 1) Z.react('P', RX); } },
       // ソ連軍を操作するとき: ドイツ軍AIの次の動き。矢印で先に見える
-      planG() { this.attack(() => true, sn() === 'mud' ? { ...GO, min: GO.min + .2 } : turn() >= 17 && S.ctl.C6 === 'G' ? { ...GO, min: 1.25 } : GO); this.aiAir('G'); Z.autoG(); if (!(F.rest >= S.day + 1)) this.attack(u => u.type !== 'arm', { min: 1.3, noise: 0 }); },
+      planG() { this.attack(() => true, sn() === 'mud' ? { ...GO, min: GO.min + .2 } : turn() >= 17 && S.ctl.C6 === 'G' ? { ...GO, min: 1.25 } : GO); this.aiAir('G'); Z.autoG(); if (!(F.rest >= S.day + 1)) this.attack(u => u.type !== 'arm', { min: 1.3, noise: 0 }); Z.react('G', RX); },
       // ---- 出来事と選択 ----
       ask() { const t = S.day + 1; if (AL) { for (const [k, ok] of [['kiev', t === Q.kiev && own('S4')], ['lenin', t === Q.lenin && ['N4', 'N5', 'N6'].some(r => S.ctl[r] === 'G')], ['winter', t === Q.winter], ['mud', t === Q.mud], ['tank', t === 2]]) if (ok && !F.done[k]) { F.done[k] = 1; this.pickG(k, this.aiPick(k)); } const q = [['s_front', t === 2], ['s_works', t === 4], ['s_kiev', t === 6 && own('S4')], ['s_line', t === 12], ['s_east', t === 15]].find(([k, ok]) => ok && !F.done[k]); if (q) { F.done[q[0]] = 1; S.ask = q[0]; } return; } const L = { tank: t === 2, kiev: t === Q.kiev && own('S4'), lenin: t === Q.lenin && ['N4', 'N5', 'N6'].some(r => S.ctl[r] === 'G'), winter: t === Q.winter, mud: t === Q.mud }, q = Object.keys(L).find(k => L[k] && !F.done[k]); if (q) { F.done[q] = 1; S.ask = q; } },
       choose(k) {

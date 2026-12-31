@@ -69,7 +69,7 @@
     G.popAll = () => G.ids.reduce((s, i) => s + G.pop(i), 0); G.era = () => G.late ? .55 * (1 - Math.exp(-(G.year() - 1949) / 32)) : 0; const s0 = G.slots; G.slots = i => Math.round(s0(i) * (1 + G.era()));
     const growPop = () => { for (const i of G.ids) { const r = R(i), n = N(r.o), p = r.pf || 1, w = r.c !== r.o || r.dmg > 15; r.pf = +Math.min(2.4, p + p * (w ? -.0004 : .0013 * (n ? .5 + n.stab / 100 : 1)) * (1 - p / 2.4)).toFixed(4); } };
     // 1. 研究
-    const ok0 = G.techOk, dy0 = G.techDays, le0 = G.learn, pk0 = G.pickTech; const done = (n, b) => W.TREE[b].L.every(T => n.tech[T.id] || T.ex.some(e => n.tech[e]) || T.req.some(g => g.every(q => !n.tech[q] && W.TECH[q].ex.some(e => n.tech[e]))));
+    const ok0 = G.techOk, dy0 = G.techDays, le0 = G.learn, pk0 = G.pickTech; const done = (n, b) => { const ok = G.reach(n); return W.TREE[b].L.every(T => T.rep || n.tech[T.id] || !ok[T.id]); };
     G.techOk = (t, T) => { if (!T.rep) return ok0(t, T); const n = N(t); if (n.rs1.some(r => r.id === T.id)) return '研究中'; return done(n, T.b) ? null : `先に「${W.TREE[T.b].n}」の研究をすべて終える`; };
     G.techDays = (t, T) => { if (!T.rep) return dy0(t, T); const n = N(t), l = n.rl[T.id] || 0, b = T.b === 'dsa' ? 'doc' : T.b; return Math.round((340 + 760 * (1 - .9 ** l)) / (1 + G.M(t, 'rsch') / 100) * (n.rb?.[b] > 0 ? .5 : 1)); };
     G.learn = (n, T, quiet) => { if (!T.rep) return le0(n, T, quiet); if (quiet) return; n.rl[T.id] = (n.rl[T.id] || 0) + 1; for (const e of T.up) if (G.unlocked(n.t, e)) { n.gen[e] = (n.gen[e] || 0) + 1; for (const l of n.lines) if (l.e === e) l.eff *= .88; } n.tk = null; G.dirty(n.t); if (me(n.t)) { G.news(`「${T.n}」が第${n.rl[T.id]}段階に進んだ`, 'good'); if (!n.autoR) G.stop(`「${T.n}」が第${n.rl[T.id]}段階に進んだ`); } };

@@ -15,6 +15,7 @@
   function make(Z, prep, K, MAP) {
     const AL = prep && prep.side === 'P', CP = (prep && prep.camp) || null, CL = (CP && CP.lead) || {}, Q = K.x, GP = AL ? prep.german : prep.data, N = AL ? alMods(prep.data, prep) : { at: 0, fort: 0, late: 1, air: 3, atk: 1, speed: 0, plan: prep.data.ally || { n: '', v: 0, regions: [], move: {} } }, AX = Object.keys(GP.axes);
     // 難易度: 1が標準。能力は変えず、相手の動きと、開戦時の状態だけを変える
+    const RX = { ...K.react[AL ? 'P' : 'G'][prep.lv ?? 1], skip: AL ? null : u => u.at === 'R13' || u.cut && u.bef }; // 港と、海へ向かうイギリス軍は動かさない
     const LM = { thr: 0, prob: 1, k: 2, late: 0, ...({ G: { 0: { thr: .25, prob: .55, k: 1, late: 2, org: 75 }, 2: { thr: -.12, prob: 1.4, k: 4, late: -1, link: 1, siege: 1 }  }, P: { 0: { min: 1.35, noise: 1.8, late: -1 }, 2: { min: .98, noise: .15, org: 70 } } }[AL ? 'P' : 'G'][prep.lv ?? 1] || {}) };
     const axis = AL ? (prep.axis && GP.axes[prep.axis] ? prep.axis : ['sickle', 'sickle', 'sickle', 'sickle', 'sickle', 'belgium'][Math.floor((Z.seed || 1) / 7) % 6]) : prep.axis, X = GP.axes[axis];
     const F = { ap: N.air, strikes: [], struck: {}, dyn: false, acc: 0, mood: ['counter', 'steady', 'back'][Math.floor((Z.seed || 1) / 13) % 3], done: {}, sedan: null, coast: null, paris: null, pocket: null, bonus: [], left: {} }, ready = AL ? prep.bot || {} : { min: 1.05, noise: .5 };
@@ -102,7 +103,7 @@
         if (axis !== 'sickle' || F.sedan != null || F.way || S.day < 1 || S.day > 5) return; const L = Z.joiners('R11', 'G').concat(G(u => R[u.at].adj.includes('R11') && !u.path.length)), f = L.length && at('R11', 'P').length ? Z.forecast([...new Set(L)], 'R11').ratio : 9, thin = !A(u => ['R05', 'R06', 'R04'].includes(u.at) && !u.out).length;
         if (f < 1.25 && rnd() < .75) F.way = rnd() < .55 ? 'dinant' : 'north'; else if (thin && rnd() < .45) F.way = 'north'; else return; G(u => u.type === 'arm' && u.path[0] === 'R11').forEach(u => { u.path = []; u.prog = 0; }); say(F.way === 'dinant' ? 'ドイツ軍が渡河点をディナン方面へずらした' : 'ドイツ軍が北の側面へ重点を移した', { k: 'news' });
       },
-      plan() { if (AL) { this.react(); this.attack(() => true, { min: LM.min ?? 1.05, noise: LM.noise ?? .35, goal: 1 }); if (S.day >= 1) this.aiAir('G'); } else { this.aiP(); if (LM.link) this.linkUp(); this.late(); this.aiAir('P'); } },
+      plan() { if (AL) { this.react(); this.attack(() => true, { min: LM.min ?? 1.05, noise: LM.noise ?? .35, goal: 1 }); Z.react('G', RX); if (S.day >= 1) this.aiAir('G'); } else { this.aiP(); if (LM.link) this.linkUp(); Z.react('P', RX); this.late(); this.aiAir('P'); } },
       init() { if (AL) { F.eben = true; F.done.eben0 = 1; this.late(); this.ask(); return; } this.plan(); this.ask(); },
       // ---- 出来事と選択 ----
       ask() {

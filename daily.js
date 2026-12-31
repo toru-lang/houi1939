@@ -35,7 +35,7 @@
   // 局面から、計算に渡す地図・部隊・規則を作る
   function setup(q, DATA) {
     const [M, , K0] = DATA[q.th], P = DATA.pl, K = P[2], T = { ...K0.terrain, ...K.terrain }, R = M.regions.map(r => ({ ...r, owner: q.ctl[r.id] }));
-    const rules = { ...K, terrain: T, lv: K.levels[1], start: { pl: '1939-09-04', fr: '1940-05-16', ru: '1941-07-08' }[q.th], maxDays: q.days, sovietDay: 999, air: 2, winDay: q.days, greatDay: 0, capName: R.find(r => r.role === 'cap').label, goal: S => judge(q, S) };
+    const calm = K.react.day.calm.includes(q.no) && { react: { ...K.react, day: { p: 0 } } }, rules = { ...K, ...calm, terrain: T, lv: K.levels[1], start: { pl: '1939-09-04', fr: '1940-05-16', ru: '1941-07-08' }[q.th], maxDays: q.days, sovietDay: 999, air: 2, winDay: q.days, greatDay: 0, capName: R.find(r => r.role === 'cap').label, goal: S => judge(q, S) };
     return [{ ...M, regions: R }, q.units.map(u => ({ ...u })), rules];
   }
   function judge(q, S) {

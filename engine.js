@@ -129,6 +129,26 @@
       }
     }
 
+    // ---- どの戦域の敵も使う反応: 囲まれた部隊は内と外から破り、取れば相手の補給が切れる所と、補給の細い所を突く。能力の補正はしない ----
+    // o: min 突破に要る見込み / p 試す確率 / flank 側面を突く数 / fmin 側面に要る見込み / fp 側面を試す確率 / skip 動かさない部隊
+    function react(side, o) {
+      if (!o) return;
+      const foe = side === 'G' ? 'P' : 'G', own = r => S.ctl[r] === side, D = supplyMap(side).dist, used = new Set(), ok = (u, m) => !u.fort && !u.path.length && u.org > m && !used.has(u.id) && !(u.stuck > S.day) && !(u.rest > S.day) && !u.out && !u.esc && !u.late && !(o.skip && o.skip(u));
+      const keep = u => { const L = at(u.at, side).filter(x => !x.fort && !x.path.length && !used.has(x.id)); return L.length > 1 || u.at !== CAP && !R[u.at].adj.some(a => at(a, foe).length > 1); }, near = (r, cut, m) => R[r].adj.flatMap(a => at(a, side)).filter(u => u.cut === cut && ok(u, m));
+      const send = (L, r, why) => { for (const u of L) { u.path = [r]; u.prog = 0; u.why = why; used.add(u.id); } }, T = [];
+      for (const r of ids) if (S.ctl[r] === foe && !R[r].home) {
+        const inn = near(r, true, 15); if (!inn.length) continue; const link = R[r].adj.some(a => own(a) && D[a] != null), out = link ? near(r, false, 42).filter(keep).slice(0, 3) : [], empty = !at(r, foe).length, f = empty ? null : forecast([...inn, ...out], r), v = empty ? 3 : f.ratio, weak = inn.reduce((q, u) => q + u.org, 0) / inn.length < 60;
+        if (v >= o.min - (weak ? .15 : 0)) T.push({ r, inn, out, v: v + (link ? 1.2 : 0), empty });
+      }
+      for (const t of T.sort((a, b) => b.v - a.v)) { const L = t.inn.filter(u => !used.has(u.id)), M = t.out.filter(u => !used.has(u.id)); if (!L.length || rnd() > o.p) continue; if (L.length < t.inn.length && !t.empty && forecast([...L, ...M], t.r).ratio < o.min - .15) continue; send([...L, ...(t.empty ? M.slice(0, 1) : M)], t.r, t.empty ? 'break' : 'counter'); }
+      if (!o.flank || S.day < 1) return; const C = [];
+      for (const r of ids) if (S.ctl[r] === foe && !R[r].home) {
+        const A = near(r, false, 45).filter(keep); if (!A.length) continue; const E = at(r, foe), m = supplyMap(foe, Object.assign({}, S.ctl, { [r]: side }), true), k = S.u.filter(u => u.side === foe && !u.fort && !u.cut && u.at !== r && m.dist[u.at] == null).length, thin = E.length && E.every(u => u.sup < K.supply.low); if (!k && !thin) continue;
+        const L = A.slice(0, 4), f = E.length ? forecast(L, r) : null; if (f && f.ratio < o.fmin + (k ? 0 : .1)) continue; C.push({ r, L: f ? L : L.slice(0, 1), v: k + (f ? f.ratio : 1.5), k });
+      }
+      let n = 0; for (const c of C.sort((a, b) => b.v - a.v)) { if (n >= o.flank) break; const L = c.L.filter(u => !used.has(u.id) && !u.path.length); if (L.length < c.L.length || rnd() > o.fp) continue; send(L, c.r, at(c.r, foe).length ? 'counter' : 'raid'); n++; }
+    }
+
     // ---- 難易度「ふつう」以上の敵: 補給線を断つ・輪を内と外から破る・側面を晒した部隊を集まって叩く。能力の補正はしない ----
     function bold(plan, free) {
       const ready = (u, o) => u.side === 'P' && !u.air && !u.fort && u.org > o && !(u.at === CAP && at(CAP, 'P').length < 2), busy = new Set(), post = u => u.cut || dcap(u.at) > LV.guard || at(u.at, 'P').filter(x => !busy.has(x.id) && !x.path.length).length > 1 || !R[u.at].adj.some(a => at(a, 'G').length); let n = 0; // post: 首都の周りで1個だけの守りは、持ち場を離れない
@@ -286,8 +306,8 @@
       S.u = S.u.filter(u => !u.gone);
       if (!S.near && S.u.some(u => u.side === 'G' && R[u.at].adj.includes(CAP))) { S.near = 1; say(`${K.capName || 'ワルシャワ'}に隣接した`, { k: 'near' }); }
       if (X) { X.dusk(); return S.ev; }
-      if (POL) { report(); judgeP(); if (!S.over) { aiG(); autoG(); } return S.ev; }
-      if (prep) praise(wasCut); judge(); if (!S.over) aiP(); return S.ev;
+      if (POL) { report(); judgeP(); if (!S.over) { aiG(); react('G', K.react?.[K.goal ? 'day' : 'pol']); autoG(); } return S.ev; }
+      if (prep) praise(wasCut); judge(); if (!S.over) { aiP(); react('P', K.react?.[K.goal ? 'day' : LV ? 'pl' : 'easy']); } return S.ev;
     }
     // 準備が実際に効いた場面だけを知らせる(1試合3回まで、同じ項目は1回)
     function praise(wasCut) {
@@ -318,7 +338,7 @@
       if (s.escaped >= 3) return `${s.escaped}個師団にルーマニアへ逃げられ、殲滅数が足りなかったから`;
       return s.pockets === 0 ? '包囲が一度も成立せず、敵がワルシャワへ下がり続けたから' : f && f[1] >= 4 ? `「${f[0]}」で攻撃が${f[1]}回止まり、時間を使い切ったから` : s.pocketed < need ? `包囲した敵が${s.pocketed}個師団にとどまり、目標の${need}個に届かなかったから` : '包囲した敵を片づける前に、期限が来たから';
     }
-    if (X) { Object.assign(Z, { S, at, R, ids, say, rnd, closers, forecast, joiners, path, room, power, defMul, supplyMap, updateSupply, autoG, pocketsIf }); X.bind(); updateSupply(); X.init(); } else updateSupply(); if (POL) { aiG(); autoG(); }
+    if (X) { Object.assign(Z, { S, at, R, ids, say, rnd, closers, forecast, joiners, path, room, power, defMul, supplyMap, updateSupply, autoG, pocketsIf, react }); X.bind(); updateSupply(); X.init(); } else updateSupply(); if (POL) { aiG(); autoG(); }
     return { lead: LEAD, site: SITE, deploy: POL && prep.deploy, me: ALLY ? 'P' : 'G', axis: X ? X.axis : axis, fr: X, mobile, dangers, safeRoute, flank, escape, escapeFrom, choose, settle, alive, dead, exitDist: r => exitD[r], N, S, R, ids, K, total: tot, need, great, CAP, EXIT, DEP, kills, at, supplyMap, level, updateSupply, pocketsIf, closers, forecast, dailyLoss, days, defMul, path, order, assault, airStrike, arrive, step, power, joiners, capDist: dcap, room, rnd, M };
   }
   createGame.prepMods = prepMods; createGame.polMods = polMods;

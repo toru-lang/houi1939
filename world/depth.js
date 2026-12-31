@@ -2,22 +2,27 @@
 // 新しい仕組みは足さず、いまある計算の結果を、判断の材料として取り出す
 (W => {
   // ---- 研究: どちらか1つだけの組。枠も1つずつ減らす ----
-  for (const [a, b] of [['t6', 't9'], ['n5', 'n7'], ['f11', 'f12'], ['a10', 'a12'], ['s7', 's8'], ['e3', 'e9']]) { W.TECH[a].ex.push(b); W.TECH[b].ex.push(a); }
+  for (const [a, b] of [['t6', 't9'], ['n5', 'n7'], ['f11', 'f12'], ['a10', 'a12'], ['s7', 's8'], ['e3', 'e9'],
+    ['i10', 'i11'], ['a3', 'a4'], ['t8', 't11'], ['f7', 'f9'], ['n9', 'n12'], ['d8', 'd9'], ['d4', 'd10'], ['d13', 'd14']]) { W.TECH[a].ex.push(b); W.TECH[b].ex.push(a); }
   for (const t in W.NAT) W.NAT[t].rs = Math.max(2, W.NAT[t].rs - 1); W.RSMAX = 4; W.AHEAD = 1.2;
   // ---- 国家方針: 日数を1.3倍にし、民需か軍需か、空か海かを選ばせる ----
   { const seen = new Set(), all = [...W.MAJOR, ...Object.keys(W.NAT)].flatMap(t => W.FOC.all(t)); for (const f of all) if (!seen.has(f)) { seen.add(f); f.d = Math.round(f.d * 1.3); } const pair = (a, b) => { const F = i => W.FOC.get('GER', i); F(a).ex.push(b); F(b).ex.push(a); }; pair('e6', 'e7'); pair('m7', 'm9'); }
   // ---- 研究が何に効くか ----
   const PRO = ['ecap', 'out', 'dout', 'build', 'slots', 'res', 'oil', 'rub', 'bciv', 'bmil', 'rsch', 'train', 'con', 'ind_def'], GQ = g => [1, 1.18, 1.42, 1.7, 2][Math.max(0, Math.min(4, g))];
   W.techLine = (T, n) => { const p = [], b = []; for (const [a, k, v] of T.fx) { if (a === 'g') { const now = n?.gen?.[k] || 0, r = Math.round((GQ(+v) / GQ(Math.min(now, +v - 1)) - 1) * 100); p.push(`${W.EQ[k].n}の費用+8%、切り替え直後は効率−20%`); b.push(`${W.EQ[k].n}の性能+${r}%（新型が行き渡ってから）`); } else if (a === 'u') (W.EQ[k] ? p : b).push(W.techWords({ fx: [[a, k]] })[0]); else (PRO.includes(a) ? p : b).push(W.fx({ [a]: +k })[0]); } return `${p.length ? `生産：${p.join('、')}` : ''}${p.length && b.length ? '／' : ''}${b.length ? `戦場：${b.join('、')}` : ''}`; };
+  // 手を広げるほど、新しい分野の立ち上げに人手を取られる。終えた研究が45件を超えた分、1件ごとに4%長くなる
+  const wide = n => { let c = 0; for (const k in n.tech) if (n.tech[k] && W.TECH[k] && !W.TECH[k].rep) c++; return c; }; W.wide = n => 1 + Math.max(0, wide(n) - 45) * .04;
   W.depth = G => {
     const S = G.S, N = G.N, R = G.R, Rm = G.Rm, M = G.M, nm = G.name, live = t => G.alive(t) && !N(t).capd;
     for (const t of G.tags()) if (N(t).rs > W.RSMAX) N(t).rs = W.RSMAX;
-    const dy = G.techDays; G.techDays = (t, T) => { if (T.rep) return Math.round(dy(t, T) * 1.3); const ah = Math.max(0, T.yr - G.year()); return Math.round((T.yr < 1938 ? 210 : T.yr < 1941 ? 260 : 310) * (1 + ah * 1.25) / (1 + M(t, 'rsch') / 100) * (N(t).rb?.[{ dsa: 'doc' }[T.b] || T.b] > 0 ? .5 : 1)); };
+    const n0 = N, dy = G.techDays; G.techDays = (t, T) => { if (T.rep) return Math.round(dy(t, T) * 1.3); const ah = Math.max(0, T.yr - G.year()); return Math.round((T.yr < 1938 ? 210 : T.yr < 1941 ? 260 : 310) * (1 + ah * 1.25) / (1 + M(t, 'rsch') / 100) * (N(t).rb?.[{ dsa: 'doc' }[T.b] || T.b] > 0 ? .5 : 1) * W.wide(n0(t))); };
 
     // 時代より先の研究は、政治力も要る
     G.aheadPP = T => T.rep ? 0 : Math.round(Math.max(0, T.yr - G.year() - .25) * 25); const rs = G.research; G.research = (t, id) => { const n = N(t), T = W.TECH[id], c = T ? G.aheadPP(T) : 0; if (c > Math.max(0, n.pp)) return false; const ok = rs(t, id); if (ok) n.pp -= c; return ok; };
+    // 選ばなかった側と、その先にある研究は、もう取れない
+    G.reach = n => { const o = {}, f = T => o[T.id] ??= !!n.tech[T.id] || !T.ex.some(e => n.tech[e]) && T.req.every(g => g.some(q => f(W.TECH[q]))); Object.values(W.TECH).forEach(T => T.rep || f(T)); return o; };
     // このまま進めたとき、その年までに終えられる研究の数の目安
-    G.techBy = (t, y) => { const n = N(t), left = Math.max(0, y - G.year()) * 365 * n.rs, d = Math.round((y < 1941 ? 235 : 285) / (1 + M(t, 'rsch') / 100)), all = Object.values(W.TECH).filter(T => !T.rep), have = all.filter(T => n.tech[T.id]).length, open = all.filter(T => !n.tech[T.id] && T.yr <= y && !T.ex.some(e => n.tech[e])).length; return { have, all: all.length, can: Math.round(left / d), open }; };
+    G.techBy = (t, y) => { const n = N(t), left = Math.max(0, y - G.year()) * 365 * n.rs, d = Math.round((y < 1941 ? 235 : 285) / (1 + M(t, 'rsch') / 100)), all = Object.values(W.TECH).filter(T => !T.rep), have = all.filter(T => n.tech[T.id]).length, open = all.filter(T => !n.tech[T.id] && T.yr <= y && !T.ex.some(e => n.tech[e])).length; let can = 0; for (let r = left, h = have; can < all.length; can++, h++) { r -= d * (1 + Math.max(0, h - 45) * .04); if (r < 0) break; } const ok = G.reach(n); return { have, all: all.length, can, open, never: all.filter(T => !n.tech[T.id] && !ok[T.id]).length, wide: Math.round((W.wide(n) - 1) * 100) }; };
 
     // ---- 選択の記録: プレイヤーの国の方針と研究 ----
     const L = () => (G.sg().ch ??= []), add = c => { const q = L(); q.push({ d: S.day, t: S.me, c: 0, ...c }); if (q.length > 90) q.splice(q.findIndex(x => !x.c) >= 0 ? q.findIndex(x => !x.c) : 0, 1); };
