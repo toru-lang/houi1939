@@ -1,0 +1,56 @@
+包囲環1939  決戦の絵に使った素材の出所とライセンス
+
+絵そのもの(art-*.webp、duel-winter.webp)は、このゲームのために組んだ自作の場面を Blender で描いたもの。
+戦車、貨物船、クレーン、工場、街の建物、煙は自作。下の素材は、質感と小物に使った。
+素材の元ファイルはこのゲームに入れていない(Fab の規約で再配布できないため)。描き上がった画像だけを入れている。
+
+■ 立体の小物  作者 Quixel Megascans / 配布 Fab / Fab Standard License / すべて無料で入手、購入なし
+- Urban Ruin Rubble Pile Concrete M  (首都・ほか4種)  https://www.fab.com/listings/005b9161-894c-4046-b171-026592a70a5c
+- Military Trenches Barrier Sandbag Canvas 03  (ほか4種)  https://www.fab.com/listings/036e6adf-c70a-4681-a3ee-094bea8c40cd
+- Military Trenches Beam Metal Rusted 02  (ほか4種)  https://www.fab.com/listings/1ddc96fd-4f62-4511-b050-159230e1b669
+- Urban Ruin Rubble Pile Brick M 03  (首都・ほか4種)  https://www.fab.com/listings/30f21886-cf6f-43e2-aced-4038b95cdc70
+- Urban Ruin Rubble Pile Brick S  (首都・ほか4種)  https://www.fab.com/listings/3c075c5c-8504-4447-9153-96cef2da253f
+- Snow Embankment  (ほか4種)  https://www.fab.com/listings/3d107ff1-74c8-47ae-82b5-c5e9e2146beb
+- Rusty Iron Beam  (ほか4種)  https://www.fab.com/listings/41eaba22-6ab5-427d-9023-5ff10acf2abf
+- Burnt Brick Debris  (首都・ほか4種)  https://www.fab.com/listings/56a69aaa-ed57-4d0d-b63b-d39aa987fc3a
+- Rusty Metal Barrel  (ほか4種)  https://www.fab.com/listings/5f4c0800-6c8d-4945-8fdf-6855ab6a566d
+- Urban Ruin Building Structure Concrete M 02  (首都・ほか4種)  https://www.fab.com/listings/664c25bd-bf5a-4a35-ba4a-ff5d70438a68
+- Historic Medieval Harbour Crate Wood Old 08  (ほか4種)  https://www.fab.com/listings/77a78309-5c80-4b38-846b-d89880d37794
+- Bundled Rope Coil  (ほか4種)  https://www.fab.com/listings/7d418d8c-8daf-4dd0-8fb5-3af2b94bd135
+- Rusty Metal Barrel  (ほか4種)  https://www.fab.com/listings/8defe8ec-f655-4e87-8fde-1689af94597c
+- Snow Pile  (首都・ほか4種)  https://www.fab.com/listings/8e55612b-1f02-4262-aad4-f1a00dfa7c62
+- Brick Debris  (首都・ほか4種)  https://www.fab.com/listings/9b7b9b48-dc82-4d75-90a0-3d252e037192
+- Industrial Dock Mooring Bollard Metal Painted 01  (ほか4種)  https://www.fab.com/listings/a4dde2f8-0b67-4840-8645-528f992f87fe
+- Military Trenches Barrier Sandbag Canvas 01  (ほか4種)  https://www.fab.com/listings/b6989eea-8b04-409a-b008-52c90dbc1a48
+- Historic Medieval Harbour Crate Wood Old 01  (ほか4種)  https://www.fab.com/listings/bc92a9d4-0400-4e7c-b937-c32a72f0af20
+- Burnt Brick Debris  (首都・ほか4種)  https://www.fab.com/listings/c962ac91-5fc3-44a0-a8e9-b423d3623917
+- Military Trenches Wire Barbed Set  (ほか4種)  https://www.fab.com/listings/caec3ac3-300e-447a-aa1a-c72bf634e510
+- Broken Wooden Piece  (首都)  https://www.fab.com/listings/cc4ebb3a-a849-4d6c-a539-85cfd2abdcea
+- Industrial Purification Plant Pipe Metal Rusty 02  (ほか4種)  https://www.fab.com/listings/d5e49f3e-a0d7-4a28-8aba-bee87ff9dcaf
+- Wooden Beam  (首都)  https://www.fab.com/listings/db9d60cf-e577-437b-b67a-654cd2fefce4
+- Industrial Miscellaneous Military Crate Wood Old 03  (ほか4種)  https://www.fab.com/listings/e1248ec6-9927-4a16-bf9f-b61017915662
+- Wooden Beam  (首都・ほか4種)  https://www.fab.com/listings/f77f1499-099a-4fd1-b459-c9211f824527
+- Urban Ruin Building Structure Concrete M 01  (首都)  https://www.fab.com/listings/fa483d1b-aa3b-4db8-a870-18892637ab0a
+  規約: https://www.fab.com/eula
+
+■ 表面の写真素材と空  配布 Poly Haven / CC0(著作権放棄)
+- brick_wall_001  https://polyhaven.com/a/brick_wall_001
+- brick_wall_006  https://polyhaven.com/a/brick_wall_006
+- rough_plaster_broken  https://polyhaven.com/a/rough_plaster_broken
+- worn_plaster_wall  https://polyhaven.com/a/worn_plaster_wall
+- cobblestone_05  https://polyhaven.com/a/cobblestone_05
+- brown_mud_02  https://polyhaven.com/a/brown_mud_02
+- snow_02  https://polyhaven.com/a/snow_02
+- roof_slates_03  https://polyhaven.com/a/roof_slates_03
+- old_planks_02  https://polyhaven.com/a/old_planks_02
+- weathered_planks  https://polyhaven.com/a/weathered_planks
+- green_metal_rust  https://polyhaven.com/a/green_metal_rust
+- rusty_metal_02  https://polyhaven.com/a/rusty_metal_02
+- hessian_230  https://polyhaven.com/a/hessian_230
+- concrete_wall_004  https://polyhaven.com/a/concrete_wall_004
+- wood_peeling_paint_weathered  https://polyhaven.com/a/wood_peeling_paint_weathered
+- damaged_plaster  https://polyhaven.com/a/damaged_plaster
+- kloppenheim_07_puresky  https://polyhaven.com/a/kloppenheim_07_puresky
+- qwantani_dusk_2_puresky  https://polyhaven.com/a/qwantani_dusk_2_puresky
+
+書類の紙、印章、署名の線、判子は、プログラムで描いた自作。人物や出来事の写真の出所は、ゲーム内の図鑑で写真ごとに表示している。
