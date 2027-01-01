@@ -74,6 +74,7 @@
 - bark_willow_02  https://polyhaven.com/a/bark_willow_02
 - sand_01  https://polyhaven.com/a/sand_01
 - wasteland_clouds_puresky  https://polyhaven.com/a/wasteland_clouds_puresky
+- kloppenheim_02_puresky  https://polyhaven.com/a/kloppenheim_02_puresky
 - kloppenheim_07_puresky  https://polyhaven.com/a/kloppenheim_07_puresky
 - qwantani_dusk_2_puresky  https://polyhaven.com/a/qwantani_dusk_2_puresky
 
