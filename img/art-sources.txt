@@ -1,7 +1,7 @@
 包囲環1939  決戦の絵に使った素材の出所とライセンス
 
 絵そのもの(art-*.webp、duel-winter.webp)は、このゲームのために組んだ自作の場面を Blender で描いたもの。
-戦車、野砲、枯れ草、針葉樹、山なみ、密林の草木と丸太橋、貨物船、クレーン、工場、街の建物、煙は自作。下の素材は、質感と小物に使った。
+戦車、野砲、枯れ草、針葉樹、山なみ、密林の草木と丸太橋、輸送トラック、電柱、砂丘、貨物船、クレーン、工場、街の建物、煙は自作。下の素材は、質感と小物に使った。
 素材の元ファイルはこのゲームに入れていない(Fab の規約で再配布できないため)。描き上がった画像だけを入れている。
 
 ■ 立体の小物  作者 Quixel Megascans / 配布 Fab / Fab Standard License / すべて無料で入手、購入なし
@@ -42,6 +42,8 @@
 - Mossy Tree  (密林)  https://www.fab.com/listings/24ae38f4-6670-4dec-9fb1-12a64da74b8f
 - Mossy Log  (密林)  https://www.fab.com/listings/3c04459d-c231-4095-be6a-f5ad4e8e922d
 - Mossy Forest Rock  (密林)  https://www.fab.com/listings/957f0b2e-59a4-42dd-976f-11edc1bb7bc4
+- Canyon Sandstone Boulder  (砂漠)  https://www.fab.com/listings/366026f1-13b7-42e8-b0e1-6d64f6363440
+- Desert Western Cliff Layered XL 14  (砂漠)  https://www.fab.com/listings/23639c4c-ca70-49f1-b462-afaa454252b2
   規約: https://www.fab.com/eula
 
 ■ 表面の写真素材と空  配布 Poly Haven / CC0(著作権放棄)
@@ -70,6 +72,8 @@
 - kloofendal_misty_morning_puresky  https://polyhaven.com/a/kloofendal_misty_morning_puresky
 - forest_leaves_03  https://polyhaven.com/a/forest_leaves_03
 - bark_willow_02  https://polyhaven.com/a/bark_willow_02
+- sand_01  https://polyhaven.com/a/sand_01
+- wasteland_clouds_puresky  https://polyhaven.com/a/wasteland_clouds_puresky
 - kloppenheim_07_puresky  https://polyhaven.com/a/kloppenheim_07_puresky
 - qwantani_dusk_2_puresky  https://polyhaven.com/a/qwantani_dusk_2_puresky
 
