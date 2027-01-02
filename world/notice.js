@@ -2,7 +2,7 @@
 (W => {
   W.NOTE = [['more', '多め', '全ての知らせを札で出す'], ['norm', 'ふつう', '新聞は自国の大事件だけ。将軍の功績は半年に1度まで'], ['few', '少なめ', '札にするのは戦争の判断だけ。他はおまかせで決めて年表へ']];
   // 戦争の判断に関わるもの
-  const WAR = q => ['call', 'guar', 'ulti', 'dip', 'pl', 'duel'].includes(q.k) || q.k === 'sg' && ['clash', 'quit', 'nuke', 'proj', 'pend'].includes(q.e) || q.k === 'era' && ['proxy', 'ally'].includes(q.e);
+  const WAR = q => ['call', 'guar', 'ulti', 'dip', 'pl', 'duel', 'guard'].includes(q.k) || q.k === 'sg' && ['clash', 'quit', 'nuke', 'proj', 'pend'].includes(q.e) || q.k === 'era' && ['proxy', 'ally'].includes(q.e);
   W.noteWar = WAR;
   W.notice = G => {
     const S = G.S; G.noteLv = () => S.sg?.nt || 'norm'; G.setNote = v => { G.sg().nt = v; };
